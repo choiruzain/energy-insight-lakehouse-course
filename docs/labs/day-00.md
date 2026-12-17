@@ -29,7 +29,7 @@ Create a free Linux virtual machine (VM) on Oracle Cloud that stays free, **with
 
 | Provider | Free VM | Good for Spark? |
 |---|---|---|
-| **Oracle Cloud** | Arm VM, **1 OCPU + 6 GB RAM** in this lab (more is allowed free), for the life of the account | **Yes** |
+| **Oracle Cloud** | x86 VM, **1 OCPU + 1 GB RAM** (E2.1.Micro), plus a swap file; a bigger Arm VM if your account offers it free. For the life of the account | **Yes**, for small Spark jobs |
 | Google Cloud | one e2-micro, 1 GB RAM, always free in some US regions | No: too small |
 | Azure | a small VM for 12 months with a new free account, plus trial credit | Small jobs only |
 | AWS | new accounts get trial credits, not a permanent free VM | Small jobs only, while credits last |
@@ -118,31 +118,16 @@ Do this **before** creating anything.
 
      ![Canonical Ubuntu 24.04 selected: publisher Oracle, Free, Shielded instance](img/day-00/00-08c-image-ubuntu-2404.png)
 
-     **Why Arm matters, even in the cloud:** a cloud VM still runs on a real processor, and processors come in families. **x86** (also called x86_64 or amd64) is Intel and AMD; **Arm** (also called **aarch64** or arm64) is Apple M-series Macs, phones, and Oracle's **Ampere A1**, the free shape. A program is built for one family, so Ubuntu has an x86 build and an Arm build. Once you pick the A1 shape, Oracle uses the Arm build for you. Later, if a download asks, choose **arm64 / aarch64**. Java, PySpark and Delta all work on Arm.
-   - Shape → **Change shape** → **Ampere** → **VM.Standard.A1.Flex** → keep the default **1 OCPU** and **6 GB** memory. That is enough for this course's small Spark jobs. The Always Free allowance is larger, so you can raise it later (click **▸** next to the shape name to show the sliders) as long as the **Always Free-eligible** label stays.
+   - Shape → **Change shape** → **Specialty and previous generation** → **VM.Standard.E2.1.Micro**: 1 OCPU, 1 GB memory, **Always Free-eligible**. On a free (not upgraded) account this is the free shape you will see. 1 GB is small for Spark, so step 6 adds a swap file, and the course's Spark jobs are kept small to fit.
+
+     ![VM.Standard.E2.1.Micro, Always Free-eligible, 1 OCPU and 1 GB memory](img/day-00/00-09b-shape-micro.png)
+
+     **If your list also shows VM.Standard.A1.Flex (Ampere) with the Always Free-eligible label,** you may use it instead: 1 OCPU and 6 GB memory, faster, and no swap needed. It runs on **Arm** (also called aarch64): a different processor family from Intel and AMD's **x86**. Oracle picks the matching Ubuntu build for you, and Java, PySpark and Delta all work on Arm. A1 is often unavailable ("Out of host capacity") or not offered to free accounts. If you don't see it with the label, use the Micro.
    - Look for the **Always Free-eligible** label next to the shape and image. **No label, no click.**
-4. **Networking.** These choices decide how your VM connects to the internet. A new account has no network yet, so choose:
+4. **Networking.** These choices decide how your VM connects to the internet. You make the network **first**, with Oracle's VCN Wizard, then pick it here. (The instance form can also make a network for you, but on new accounts its public IPv4 option is often locked. The wizard always works.)
 
-   | Setting | Choose |
-   |---|---|
-   | VNIC name | leave empty: it is only a label for the VM's network card, and Oracle names it for you |
-   | Primary network | **Create new virtual cloud network** |
-   | Subnet | **Create new public subnet** |
-   | Private IPv4 address | **Automatically assign private IPv4 address** |
-   | Public IPv4 address | **Automatically assign public IPv4 address**: make sure it's ticked |
-   | IPv6 | leave unticked |
-
-   What the words mean:
-   - **VCN (virtual cloud network):** your own private network inside Oracle's data centre, like the Wi-Fi network at home.
-   - **Subnet:** a section of that network. A **public** subnet can reach the internet and be reached from it; a **private** subnet cannot.
-   - **VNIC (virtual network interface card):** the VM's network card, which plugs it into the subnet.
-   - **Private IP:** the VM's address inside the VCN, like `192.168.x.x` at home. Only your own cloud resources can use it.
-   - **Public IP:** the VM's address on the internet. You need it to connect with SSH from your laptop in step 5.
-
-   If you see **"You must select a public subnet to assign a public IPv4 address"**, and also **"You must select a subnet enabled to use IPv6"**, no subnet is chosen yet (the Subnet field says **Required**). A new account has nothing under "Select existing", so choose **Create new virtual cloud network** and **Create new public subnet**, and both warnings go away.
-
-   **If "Automatically assign public IPv4 address" can't be ticked** (or the review says **Public IPv4 address: No**), build the network first with the VCN Wizard:
-   1. In a new tab: Menu → **Networking** → **Virtual cloud networks** → **Start VCN Wizard** → **Create VCN with Internet Connectivity**.
+   **a. Build the network with the VCN Wizard.** Leave the Create instance tab open. In a new tab:
+   1. Menu → **Networking** → **Virtual cloud networks** → **Start VCN Wizard** → **Create VCN with Internet Connectivity**.
    2. Name `spark-vcn`, compartment **(root)**. Type these ranges, and **check the VCN one**: the wizard may suggest `/24` for the VCN too, which fails.
 
       | Field | Type |
@@ -152,7 +137,6 @@ Do this **before** creating anything.
       | Private subnet IPv4 CIDR block | `10.0.1.0/24` |
 
       Then **Next** → **Create**.
-   3. Back in Create instance: **Select existing virtual cloud network** → `spark-vcn`, **Select existing subnet** → the **public** subnet. Now tick **Automatically assign public IPv4 address**.
 
    ![The VCN Wizard: a diagram of the VCN with a public and a private subnet, internet gateway, NAT gateway and service gateway; VCN name spark-vcn](img/day-00/00-11-vcn-wizard.png)
 
@@ -168,7 +152,27 @@ Do this **before** creating anything.
 
    ![spark-vcn Available, IPv4 CIDR block 10.0.0.0/16, with the compartment and OCID blacked out](img/day-00/00-13-vcn-available.png)
 
-   Back in **Create instance**, the Primary VNIC section now looks like this. VNIC name empty, **spark-vcn**, and **public subnet-spark-vcn (regional)**. "Regional" means the subnet covers every availability domain in the region, so the VM can go in any of them.
+   **b. Back in the Create instance tab, choose:**
+
+   | Setting | Choose |
+   |---|---|
+   | VNIC name | leave empty: it is only a label for the VM's network card, and Oracle names it for you |
+   | Primary network | **Select existing virtual cloud network** → `spark-vcn` |
+   | Subnet | **Select existing subnet** → **public subnet-spark-vcn (regional)** |
+   | Private IPv4 address | **Automatically assign private IPv4 address** |
+   | Public IPv4 address | **Automatically assign public IPv4 address**: make sure it's ticked |
+   | IPv6 | leave unticked |
+
+   If `spark-vcn` isn't in the list, click the refresh arrow or reopen the form: the list loads when the page opens. If you rebuild the VM later (step 8), skip **a** and choose `spark-vcn` again.
+
+   What the words mean:
+   - **VCN (virtual cloud network):** your own private network inside Oracle's data centre, like the Wi-Fi network at home.
+   - **Subnet:** a section of that network. A **public** subnet can reach the internet and be reached from it; a **private** subnet cannot.
+   - **VNIC (virtual network interface card):** the VM's network card, which plugs it into the subnet.
+   - **Private IP:** the VM's address inside the VCN, like `192.168.x.x` at home. Only your own cloud resources can use it.
+   - **Public IP:** the VM's address on the internet. You need it to connect with SSH from your laptop in step 5.
+
+   It should look like this: VNIC name empty, **spark-vcn**, and **public subnet-spark-vcn (regional)**. "Regional" means the subnet covers every availability domain in the region, so the VM can go in any of them.
 
    ![Primary VNIC: VNIC name empty, existing VCN spark-vcn, existing subnet public subnet-spark-vcn (regional), compartments blacked out](img/day-00/00-14-primary-vnic.png)
 
@@ -205,7 +209,7 @@ Do this **before** creating anything.
 
    | Review line | Must say |
    |---|---|
-   | Shape | VM.Standard.A1.Flex, 1 core OCPU, 6 GB memory (or VM.Standard.E2.1.Micro, 1 core OCPU, 1 GB memory) |
+   | Shape | VM.Standard.E2.1.Micro, 1 core OCPU, 1 GB memory, Always Free-eligible (or VM.Standard.A1.Flex, 1 OCPU, 6 GB, if you chose it) |
    | Image | Canonical Ubuntu 24.04 |
    | Networking | `spark-vcn` and **public subnet-spark-vcn** (or a new subnet with a CIDR block such as `10.0.0.0/24`) |
    | **Public IPv4 address** | **Yes**. If it says **No**, click **Edit** on Networking and tick **Automatically assign public IPv4 address**, or you can't connect in step 5 |
@@ -219,17 +223,12 @@ Do this **before** creating anything.
 
    ![spark-vm Provisioning, with the Create instance work request Succeeded at 100%](img/day-00/00-15-provisioning.png)
 
-![The shape list: VM.Standard.A1.Flex, Always Free-eligible, 1 OCPU and 6 GB memory, with the Canonical Ubuntu 24.04 image](img/day-00/00-09-shape.png)
-
-**If you see "Out of host capacity":** free Arm VMs are popular. Try another **availability domain** in step 3, or try again later the same day. Or use the smaller always-free **VM.Standard.E2.1.Micro** instead (Shape → **Specialty and previous generation** → VM.Standard.E2.1.Micro):
-
-![VM.Standard.E2.1.Micro, Always Free-eligible, 1 OCPU and 1 GB memory](img/day-00/00-09b-shape-micro.png)
-
-| | A1.Flex | E2.1.Micro |
+| | E2.1.Micro (main path) | A1.Flex (if offered) |
 |---|---|---|
 | Cost | Free | Free |
-| Processor | Arm (aarch64) | **x86 (amd64)**: Oracle picks the matching Ubuntu build |
-| Memory | 6 GB | **1 GB**: Spark needs the swap file in step 6 |
+| Processor | x86 (amd64) | Arm (aarch64) |
+| Memory | **1 GB**: Spark needs the swap file in step 6 | 6 GB |
+| hello_spark.py | about 3 minutes | under 1 minute |
 
 Everything else in this sheet is the same.
 
@@ -401,6 +400,40 @@ It prints **1/4** straight away, then goes quiet while Spark starts. On the 1 GB
 - **Stopping** the VM (Instance → **Stop**) is fine and costs nothing.
 - Never create anything **without** the Always Free-eligible label.
 
+### 8. Rebuild the VM quickly with a script (optional, 20 min)
+Oracle may reclaim an idle VM, or you may terminate it yourself. You don't have to repeat step 6 by hand: a **cloud-init script** does it on the VM's first boot. cloud-init is the standard tool cloud Linux images use to run setup commands when a VM starts for the first time.
+
+The script is in the course repo: [`scripts/oci/cloud-init.sh`](https://github.com/choiruzain/energy-insight-lakehouse-course/blob/main/scripts/oci/cloud-init.sh). It makes the swap file (only on a VM under 2 GB), installs Java 17, Git and delta-spark with PySpark in `~/spark`, clones the course code, and puts `hello_spark.py` in your home folder.
+
+1. Open the script on GitHub, click **Raw**, and copy all of it (**Cmd + A**, **Cmd + C**).
+2. Create the VM as in step 4: name `spark-vm`, Ubuntu 24.04, the Always Free shape.
+   - **Networking:** choose your existing `spark-vcn` and its **public** subnet. If you deleted the network, make it again with the VCN Wizard (step 4).
+   - **SSH keys:** **Generate a key pair for me** and save the private key again, or **Upload public key files** if you kept the `.pub` file. Then move the key to `~/.ssh` and `chmod 600` it, as in step 5.
+3. Scroll to the bottom → **Show advanced options** → **Management** → **Initialization script** → **Paste cloud-init script**, and paste.
+4. Click **Create**. When the state is **Running**, copy the new **Public IP address** from the Details tab. It changes with each new VM.
+5. Connect as in step 5. If SSH says the host key has changed, it's because the new VM has the same address with a new identity. Remove the old entry, then connect again:
+
+```bash
+# Forget the old VM's identity for this address (use your VM's IP)
+ssh-keygen -R YOUR_VM_IP
+```
+
+6. On the VM, wait for the script to finish (about 10 minutes on the Micro):
+
+```bash
+# Watch the setup log live; press Ctrl + C to stop watching
+tail -f /var/log/course-setup.log
+```
+
+```bash
+# Prints the date, Java, PySpark and delta-spark versions, and swap, once setup has finished
+cat ~/SETUP_DONE
+```
+
+**Check it worked:** `SETUP_DONE` lists **pyspark 4.3.0** and **delta_spark 4.5.0**. Then run `~/spark/bin/python ~/hello_spark.py`: digits 0 to 9, each **100000**, then **4/4 Done**. If `SETUP_DONE` doesn't exist after 20 minutes, read the end of the log (`tail -30 /var/log/course-setup.log`) to see which line failed.
+
+**What you just did:** you wrote down the setup once, as a script, and let the cloud run it. That's *infrastructure as code* in a small form. Day 11 does the same for a whole Azure platform with Terraform.
+
 ## Networking options explained
 Every option on the networking part of **Create instance**, in the order Oracle shows them. **Bold** in the last column is what this lab uses.
 
@@ -418,19 +451,19 @@ Every option on the networking part of **Create instance**, in the order Oracle 
 **Primary network** (which VCN the VM joins)
 | Option | What it means | Choose |
 |---|---|---|
-| Select existing virtual cloud network | Join a VCN you already made | once you have one |
-| Create new virtual cloud network | Oracle makes a VCN for you, with an internet gateway, a route table and the default security list | **this, on a new account** |
+| Select existing virtual cloud network | Join a VCN you already made | **this**: `spark-vcn` from the VCN Wizard |
+| Create new virtual cloud network | Oracle makes a VCN for you, with an internet gateway, a route table and the default security list | not used: on new accounts its public IPv4 option is often locked |
 | Specify OCID | Type the OCID of a VCN, for example one in another compartment | not needed |
 | Virtual cloud network compartment | Which folder the VCN goes in | **(root)** |
 
 **Subnet**
 | Option | What it means | Choose |
 |---|---|---|
-| Select existing subnet | Use a subnet already in the VCN | once you have one |
-| Create new public subnet | A subnet whose VMs may have public IP addresses and reach the internet | **this** |
+| Select existing subnet | Use a subnet already in the VCN | **this**: public subnet-spark-vcn |
+| Create new public subnet | Make a new subnet whose VMs may have public IP addresses | not used |
 | Subnet compartment | Which folder the subnet goes in | **(root)** |
 
-A **private subnet** (not offered here) has no route from the internet. Companies put databases there, and reach them only through a VM in a public subnet or a VPN.
+A **private subnet** (the wizard made one, `10.0.1.0/24`; you don't use it) has no route from the internet. Companies put databases there, and reach them only through a VM in a public subnet or a VPN.
 
 **Private IPv4 address** (the VM's address inside the VCN)
 | Option | What it means | Choose |
@@ -475,13 +508,17 @@ The alternative is a **reserved** public IP, which you create separately and kee
 | No SSH keys | No way to log in with SSH | never for this lab |
 
 ## Clean up and cost
-**Nothing to clean up yet:** leave the VM and network in place while you use them. They are free. When you're finished with the course, delete in this order (a network can't be deleted while a VM still uses it):
+**Don't delete anything today.** The VM is used again in the **"On your own server"** boxes on Days 1, 2, 4, 6 and 12. It and its network are free, so leave them running, or **Stop** the VM (Instance → **Stop**) if you won't use it for a while. Stopping keeps everything, and **Start** brings it back with the same setup.
+
+If the VM is gone (you terminated it, or Oracle reclaimed it), rebuild it with the script in step 8.
+
+**Only after Day 12, when you've finished the course,** delete in this order (a network can't be deleted while a VM still uses it):
 
 1. **The VM:** Compute → Instances → `spark-vm` → **Actions** (or **More actions**) → **Terminate**. Tick **Permanently delete the attached boot volume**, then confirm. Wait until the state is **Terminated**.
 2. **The network:** Networking → Virtual cloud networks → `spark-vcn` → **Actions** → **Delete**. Oracle lists everything inside it (both subnets, the internet, NAT and service gateways, route tables, security lists) and deletes them together. If a VCN made by the instance form is also listed (named like `vcn-20261216-…`), delete it the same way.
 3. **Keep** the budget `zero-spend-alert` and your account: both are free, and the alert keeps watching.
 
-The VCN costs nothing even if you keep it; deleting it is tidiness, and it frees the name for next time. Deleting is permanent, so check the name before you confirm.
+The VCN costs nothing even if you keep it. If you plan to rebuild the VM with step 8, **keep** `spark-vcn`: the new VM can reuse it. Deleting is permanent, so check the name before you confirm.
 
 - Check **Cost Analysis** once a week: it should stay at **$0.00**.
 - Cost: **$0**, as long as you don't upgrade and only use Always Free-eligible resources.
