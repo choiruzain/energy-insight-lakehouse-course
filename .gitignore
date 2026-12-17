@@ -1,0 +1,22 @@
+# Data is downloaded by scripts/download_data.py, not published here
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+.DS_Store
+
+# Private notes
+PROJECT.md
+prototype/
+docs/*.md
+docs/screenshots/
+
+# Plan execution scratch
+.superpowers/
+
+# Lab sheet build output (the PDFs in docs/labs/pdf are committed for students)
+docs/labs/build/

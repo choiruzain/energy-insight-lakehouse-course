@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakehouse sprint tracker</title>
+<meta name="claude:search" content="A 14-day checklist for building a data lakehouse with AI features. Each day is a card with task checkboxes, a proof link, and short notes on what was built and learned; a day can be marked done only when every task is ticked and proof is given. A progress bar counts finished days, and everything can be copied as JSON. Similar to a study planner or sprint board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--muted:light-dark(#4d5550,#a9bdb2);--em:#00a86b;--pink:light-dark(#ffd6e0,#4a2530);--line:light-dark(#d7dcd9,#1f3a2d);--card:light-dark(#fff,#0a2118);--done:light-dark(#e3f7ee,#0d3324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.hl{background:var(--em);color:#fff;padding:28px clamp(16px,4vw,48px)}
+.hl h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px}
+.hl p{margin:0;max-width:60ch}
+.hr{background:var(--pink);padding:28px clamp(16px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.big{font-weight:800;font-size:44px;line-height:1}
+.bar{height:14px;background:light-dark(#fff,#04140d);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em)}
+.hr small{color:var(--muted)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 60px;display:grid;gap:14px}
+.note{color:var(--muted);font-size:14px;margin:0}
+details{border:2px solid var(--line);border-radius:12px;background:var(--card)}
+details.done{background:var(--done);border-color:var(--em)}
+details.today{border-color:var(--ink)}
+summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.n{font-weight:800;font-size:28px;width:2ch;text-align:center}
+.t b{display:block;font-size:18px}.t span{color:var(--muted);font-size:14px}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--line);white-space:nowrap}
+.done .pill{background:var(--em);color:#fff}.in_progress .pill{background:var(--pink);color:var(--ink)}
+.body{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips span{background:var(--pink);border-radius:999px;padding:2px 10px;font-size:13px}
+.bridge{font-size:14px;color:var(--muted);margin:0 0 10px}
+ul{list-style:none;margin:0;padding:0}
+li label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+li input{width:22px;height:22px;margin-top:2px;accent-color:var(--em);flex:none}
+li.ok span{text-decoration:line-through;color:var(--muted)}
+.f label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.f input,.f textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.f textarea{min-height:72px;resize:vertical}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.act small{color:var(--muted);font-size:13px}
+.t .ms{background:var(--ink);color:var(--bg);font-size:12px;border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:600}
+#msg{min-height:1.5em}
+code{font-size:.9em;background:var(--line);border-radius:4px;padding:0 4px}
+@media(max-width:760px){header,.body{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hl"><h1>Lakehouse sprint</h1><p>14 days to prove the AI data engineer skills: Databricks, Delta Lake, Unity Catalog, RAG on Azure, Data Factory, Terraform. A day counts only when every task is ticked and the proof link is in.<br><small>Curriculum by Choiru Za'in, created with Claude Code.</small></p></div>
+  <div class="hr"><div class="big" id="count">0 of 14</div><div class="bar"><i id="fill" style="width:0"></i></div><small id="store">Connecting to saved data…</small>
+    <div class="act"><button id="copy" class="pri" type="button">Copy all as JSON</button></div><small id="msg" aria-live="polite"></small></div>
+</header>
+<main id="days"></main>
+<script>
+{
+const DAYS = /*DAYS*/;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const nice = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-AU", {weekday:"short", day:"numeric", month:"short"});
+const blank = d => ({status:"not_started", tasks:d.tasks.map(() => false), proof:"", built:"", learned:"", done_on:null, updatedAt:0});
+const state = {};
+DAYS.forEach(d => state[d.n] = blank(d));
+let db = null;
+const LS = "lakehouse-sprint-v1";
+
+function canFinish(d) { const p = state[d.n]; return d.tasks.every((_, i) => p.tasks[i]) && /^https:\/\//.test(p.proof.trim()); }
+
+function card(d) {
+  const p = state[d.n], isToday = d.date === today();
+  return `<details id="day-${d.n}" class="${p.status}${isToday ? " today" : ""}" ${isToday ? "open" : ""}>
+  <summary><span class="n">${d.n}</span><span class="t"><b>${esc(d.title)}${d.milestone ? '<span class="ms">LinkedIn post</span>' : ""}</b><span>${nice(d.date)} · ${esc(d.proof)}</span></span><span class="pill" data-pill>${p.status === "done" ? "Done " + nice(p.done_on) : p.status === "in_progress" ? "In progress" : "Not started"}</span></summary>
+  <div class="body">
+    <div><div class="chips">${d.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+      <p class="bridge">${md(d.bridge)}</p>
+      <ul>${d.tasks.map((t, i) => `<li class="${p.tasks[i] ? "ok" : ""}"><label><input type="checkbox" data-task="${i}" ${p.tasks[i] ? "checked" : ""}><span>${md(t)}</span></label></li>`).join("")}</ul></div>
+    <div class="f">
+      <label for="proof-${d.n}">Proof link (https://…)</label><input id="proof-${d.n}" data-field="proof" type="url" value="${esc(p.proof)}" placeholder="GitHub commit, screenshot or video">
+      <label for="built-${d.n}">What I built (1–2 lines)</label><textarea id="built-${d.n}" data-field="built">${esc(p.built)}</textarea>
+      <label for="learned-${d.n}">What I learned (my own words)</label><textarea id="learned-${d.n}" data-field="learned">${esc(p.learned)}</textarea>
+      <div class="act"><button type="button" class="pri" data-done>${p.status === "done" ? "Reopen day" : "Mark done"}</button><small data-why></small></div>
+    </div>
+  </div></details>`;
+}
+
+function refreshCard(d) {
+  const el = $("#day-" + d.n), p = state[d.n];
+  el.classList.remove("not_started", "in_progress", "done"); el.classList.add(p.status);
+  el.querySelector("[data-pill]").textContent = p.status === "done" ? "Done " + nice(p.done_on) : p.status === "in_progress" ? "In progress" : "Not started";
+  el.querySelectorAll("[data-task]").forEach(b => { b.checked = !!p.tasks[+b.dataset.task]; b.closest("li").classList.toggle("ok", b.checked); });
+  el.querySelectorAll("[data-field]").forEach(f => { if (document.activeElement !== f) f.value = p[f.dataset.field]; });
+  const btn = el.querySelector("[data-done]"), why = el.querySelector("[data-why]");
+  if (p.status === "done") { btn.textContent = "Reopen day"; btn.disabled = false; why.textContent = ""; }
+  else { btn.textContent = "Mark done"; btn.disabled = !canFinish(d);
+    const left = d.tasks.filter((_, i) => !p.tasks[i]).length;
+    why.textContent = btn.disabled ? [left ? `${left} task${left > 1 ? "s" : ""} left` : "", /^https:\/\//.test(p.proof.trim()) ? "" : "proof link needed"].filter(Boolean).join(" · ") : "Ready"; }
+}
+
+function summary() {
+  const n = DAYS.filter(d => state[d.n].status === "done").length;
+  $("#count").textContent = `${n} of 14 done`; $("#fill").style.width = (n / 14 * 100) + "%";
+}
+
+const pending = {}, busy = {}, timers = {}, dirty = {};
+function save(n, delay = 0) {
+  dirty[n] = true;
+  state[n].updatedAt = Date.now();
+  clearTimeout(timers[n]);
+  timers[n] = setTimeout(() => flush(n), delay);
+  try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+}
+async function flush(n) {
+  if (!db) return;
+  if (busy[n]) { pending[n] = true; return; }
+  busy[n] = true;
+  try { await db.doc("progress/d" + n).set({...state[n]}); $("#msg").textContent = ""; if (!pending[n]) dirty[n] = false; }
+  catch (e) { $("#msg").textContent = "Could not save to your account. Kept in this browser; retrying…"; busy[n] = false; setTimeout(() => flush(n), 5000); return; }
+  busy[n] = false;
+  if (pending[n]) { pending[n] = false; flush(n); }
+}
+
+function touch(d) { const p = state[d.n]; if (p.status === "not_started") p.status = "in_progress"; }
+
+$("#days").innerHTML = DAYS.map(card).join("");
+DAYS.forEach(refreshCard); summary();
+
+$("#days").addEventListener("change", e => {
+  const el = e.target.closest("details"); if (!el || !e.target.dataset.task) return;
+  const d = DAYS[+el.id.slice(4) - 1], p = state[d.n];
+  p.tasks[+e.target.dataset.task] = e.target.checked;
+  if (p.status === "done" && !canFinish(d)) { p.status = "in_progress"; p.done_on = null; }
+  touch(d); refreshCard(d); summary(); save(d.n);
+});
+$("#days").addEventListener("input", e => {
+  const f = e.target.dataset.field; if (!f) return;
+  const d = DAYS[+e.target.closest("details").id.slice(4) - 1], p = state[d.n];
+  p[f] = e.target.value;
+  if (p.status === "done" && !canFinish(d)) { p.status = "in_progress"; p.done_on = null; }
+  touch(d); refreshCard(d); summary(); save(d.n, 800);
+});
+$("#days").addEventListener("click", e => {
+  const b = e.target.closest("[data-done]"); if (!b) return;
+  const d = DAYS[+b.closest("details").id.slice(4) - 1], p = state[d.n];
+  if (p.status === "done") { p.status = "in_progress"; p.done_on = null; }
+  else if (canFinish(d)) { p.status = "done"; p.done_on = today(); }
+  refreshCard(d); summary(); save(d.n);
+});
+$("#copy").addEventListener("click", async () => {
+  const out = {days: {}};
+  DAYS.forEach(d => { if (state[d.n].status !== "not_started") out.days[d.n] = state[d.n]; });
+  try { await navigator.clipboard.writeText(JSON.stringify(out, null, 2)); $("#msg").textContent = "Copied. Paste it to Claude to update your site."; }
+  catch (e) { $("#msg").textContent = "Copy was blocked by the browser. Ask Claude to read the tracker instead."; }
+});
+
+function merge(n, v) {
+  const d = DAYS[n - 1]; if (!d || !v || typeof v !== "object") return false;
+  if ((+v.updatedAt || 0) <= (state[n].updatedAt || 0) && state[n].updatedAt) return false;
+  const str = x => typeof x === "string" ? x : "";
+  const status = ["not_started", "in_progress", "done"].includes(v.status) ? v.status : "not_started";
+  state[n] = {status, tasks: d.tasks.map((_, i) => !!(Array.isArray(v.tasks) && v.tasks[i])),
+    proof: str(v.proof), built: str(v.built), learned: str(v.learned),
+    done_on: status === "done" && /^\d{4}-\d{2}-\d{2}$/.test(v.done_on) ? v.done_on : null, updatedAt: +v.updatedAt || 0};
+  if (state[n].status === "done" && !canFinish(d)) { state[n].status = "in_progress"; state[n].done_on = null; }
+  refreshCard(d);
+  return true;
+}
+
+try { const saved = JSON.parse(localStorage.getItem(LS) || "null"); if (saved) { Object.keys(saved).forEach(n => merge(+n, saved[n])); summary(); } } catch (e) {}
+
+const wait = setTimeout(() => { $("#store").textContent = "Saved data is slow to load. Ticks are kept in this browser for now."; }, 10000);
+(typeof claude !== "undefined" && claude.use ? claude.use("db") : Promise.resolve(null)).then(h => {
+  if (!h) { clearTimeout(wait); $("#store").textContent = "Saved in this browser only (sign in to sync across devices)."; return; }
+  db = h;
+  let first = true;
+  db.collection("progress").onSnapshot(snap => {
+    clearTimeout(wait);
+    const remote = {};
+    snap.docs.forEach(s => { const n = +s.id.replace("d", ""); remote[n] = +s.data().updatedAt || 0; if (!dirty[n]) merge(n, s.data()); });
+    if (first) { first = false; DAYS.forEach(d => { const n = d.n; if (dirty[n] || (state[n].updatedAt || 0) > (remote[n] || 0)) flush(n); }); }
+    try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+    summary();
+    $("#store").textContent = "Saved to your account. Claude can read it to update your site.";
+  }, err => { clearTimeout(wait); $("#store").textContent = "Could not load saved data. Ticks are kept in this browser."; });
+}).catch(() => { clearTimeout(wait); $("#store").textContent = "Saved in this browser only."; });
+}
+</script>
+</body>
+</html>

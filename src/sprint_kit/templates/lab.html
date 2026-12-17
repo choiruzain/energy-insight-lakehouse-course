@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$ | Energy Insight Lakehouse | Choiru Za'in</title>
+<style>
+:root{--green:#1f7a45;--green-l:#e3f1e8;--orange:#ef7d22;--text:#1f1f1f;--muted:#5c5f5d;--line:#dcdcdc;--grey:#f1efed}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",-apple-system,Helvetica,Arial,sans-serif;color:var(--text);background:var(--grey);line-height:1.6}
+a{color:var(--green)}
+header.top{display:flex;gap:1rem;align-items:center;padding:.9rem 1.5rem;background:#fff;border-bottom:1px solid var(--line)}
+header.top a{text-decoration:none;font-weight:600}
+.logo{font-size:1.3rem;font-weight:300;letter-spacing:2px;color:var(--green)}.logo b{color:var(--orange);font-weight:600}
+article{max-width:860px;margin:1.6rem auto;background:#fff;border-radius:16px;padding:2rem 3rem 3rem}
+h1{font-weight:300;font-size:2.1rem;line-height:1.2;margin:.2rem 0 1rem}
+h2{color:var(--green);font-size:1.3rem;margin:2rem 0 .5rem;border-bottom:1px solid #eee;padding-bottom:.3rem}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;margin:.6rem 0}
+code{font-family:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;background:var(--grey);border-radius:4px;padding:.05rem .35rem;font-size:.92em}
+.code{position:relative;margin:1rem 0}
+pre{background:#1e2430;color:#e8ecf1;border-radius:10px;padding:1.1rem 5rem 1.1rem 1.2rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.65;margin:0}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+pre code .cm{color:#8fbf9f;font-style:italic}
+.copy{position:absolute;top:.5rem;right:.5rem;font:600 .8rem "Segoe UI",-apple-system,Helvetica,Arial,sans-serif;color:#1e2430;background:#e8ecf1;border:0;border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+.copy:hover{background:#fff}
+blockquote{margin:1rem 0;padding:.6rem 1rem;background:var(--green-l);border-left:4px solid var(--green);border-radius:6px}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.3rem .6rem}
+footer{max-width:860px;margin:0 auto 2rem;color:var(--muted);font-size:.9rem;padding:0 1rem}
+@media(max-width:700px){article{margin:1rem;padding:1.2rem}}
+@media print{body{background:#fff}header.top,footer,.copy{display:none}pre{white-space:pre-wrap;word-break:break-all;break-inside:avoid;font-size:.9rem}article{margin:0;padding:0;max-width:none}h2{break-after:avoid}img{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../">CHOIRU<b>ZAIN</b></a><a href="./">&larr; Lakehouse build log</a></header>
+<article>
+$body$
+</article>
+<footer>Curriculum by Choiru Za'in, created with Claude Code. Part of the 14-day Energy Insight Lakehouse build. Code: <a href="https://github.com/choiruzain/energy-insight-lakehouse-course">github.com/choiruzain/energy-insight-lakehouse-course</a></footer>
+<script>
+/* Copy button on every code block; lines starting with # are shown as explanations */
+document.querySelectorAll("article pre").forEach(pre => {
+  const code = pre.querySelector("code") || pre, text = code.textContent;
+  code.innerHTML = text.split("\n").map(l => {
+    const e = l.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    return /^\s*#/.test(l) ? '<span class="cm">' + e + '</span>' : e;
+  }).join("\n");
+  const box = document.createElement("div"); box.className = "code";
+  pre.replaceWith(box); box.appendChild(pre);
+  const b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+  b.onclick = () => navigator.clipboard.writeText(text.replace(/\n$$/, "")).then(() => {
+    b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+[
+  {
+    "n": 1,
+    "date": "2026-12-16",
+    "title": "Databricks workspace and Unity Catalog basics",
+    "skills": [
+      "Databricks",
+      "Unity Catalog",
+      "PySpark"
+    ],
+    "bridge": "If you've used a cloud project or account: it holds your VMs and storage. A Databricks workspace and a Unity Catalog volume play the same role for data.",
+    "tasks": [
+      "Sign up for Databricks Free Edition",
+      "Create schema `grid` and volume `raw` in Unity Catalog",
+      "Run the connectivity test and choose data route A or B",
+      "Load three months of AEMO price and demand data for Victoria into the volume",
+      "Build Bronze, Silver and Gold tables in a notebook, with no rows lost",
+      "Confirm 15 half-hours above $5,000 in Victoria, April to June 2025",
+      "Save the notebook to GitHub and fill proof link, built and learned"
+    ],
+    "proof": "Notebook on GitHub and the AER match (15)",
+    "milestone": false,
+    "own_server": "Run the project's local Spark pipeline on your Day 0 VM with the same three months of data. It must also find 15 half-hours above $5,000: same Spark code, managed versus self-managed."
+  },
+  {
+    "n": 2,
+    "date": "2026-12-17",
+    "title": "Bronze ingestion with Auto Loader",
+    "skills": [
+      "Auto Loader",
+      "Delta Lake",
+      "Batch and incremental ingestion"
+    ],
+    "bridge": "If you've stored files in object storage (Amazon S3, Azure Blob): Auto Loader watches a volume like a bucket and loads only the new files.",
+    "tasks": [
+      "Download 12 months of price and demand for the five NEM regions into the `raw` volume",
+      "Write the Auto Loader ingestion into a Bronze Delta table with file name and load time columns",
+      "Run it twice and show the second run loads zero new files",
+      "Show Delta history and query an older version (time travel)",
+      "Commit the ingestion code and a test for the schema",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Bronze table and Delta history screenshot",
+    "milestone": false,
+    "own_server": "On the VM, write a small Delta table with delta-spark, change it, then use DESCRIBE HISTORY and time travel. Delta Lake is an open format, not only a Databricks feature."
+  },
+  {
+    "n": 3,
+    "date": "2026-12-18",
+    "title": "Silver and Gold with data quality rules",
+    "skills": [
+      "Lakeflow Declarative Pipelines",
+      "Data quality",
+      "PySpark",
+      "SQL"
+    ],
+    "bridge": "If you've put rules on database columns (NOT NULL, CHECK): pipeline expectations are rules that count, drop or stop bad rows.",
+    "tasks": [
+      "Build a Lakeflow Declarative Pipeline: Bronze to Silver to Gold",
+      "Add expectations for missing values, duplicates, bad dates and price range",
+      "Keep rejected rows in their own table with the reason",
+      "Use MERGE so re-running the pipeline does not duplicate rows",
+      "Screenshot the pipeline graph with quality metrics",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Pipeline graph with data quality metrics",
+    "milestone": false
+  },
+  {
+    "n": 4,
+    "date": "2026-12-19",
+    "title": "Gold model, dashboard and scheduled job",
+    "skills": [
+      "Data modelling",
+      "Advanced SQL",
+      "Databricks SQL",
+      "Jobs"
+    ],
+    "bridge": "If you've run code on a schedule with serverless functions (AWS Lambda, Azure Functions): a Databricks Job runs the whole pipeline on a schedule.",
+    "tasks": [
+      "Design Gold tables: daily price by region, peak demand, price spikes",
+      "Apply liquid clustering or OPTIMIZE and compare a query before and after",
+      "Build a Databricks SQL dashboard with three charts",
+      "Schedule the pipeline as a Job (paused outside demo windows)",
+      "Draft LinkedIn milestone post 1",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Dashboard screenshot and LinkedIn post 1",
+    "milestone": true,
+    "own_server": "Schedule the same pipeline script on the VM with cron, and compare it with the Databricks Job: what does the managed scheduler do for you (retries, history, alerts)?"
+  },
+  {
+    "n": 5,
+    "date": "2026-12-20",
+    "title": "Governance in Unity Catalog",
+    "skills": [
+      "Data governance",
+      "Data lineage",
+      "Data security"
+    ],
+    "bridge": "If you've used cloud identity and access (IAM roles, user pools): Unity Catalog grants decide who can read which table.",
+    "tasks": [
+      "Add table and column comments to Silver and Gold",
+      "Tag columns (for example `source=AEMO`, `pii=false`)",
+      "Create a reader group and grant it SELECT on Gold only",
+      "Show the lineage graph from raw file to Gold table",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Lineage graph screenshot",
+    "milestone": false
+  },
+  {
+    "n": 6,
+    "date": "2026-12-21",
+    "title": "Asset Bundle and CI/CD",
+    "skills": [
+      "CI/CD",
+      "GitHub Actions",
+      "DataOps",
+      "Databricks Asset Bundles"
+    ],
+    "bridge": "If you've used configuration as code and Git: an Asset Bundle describes jobs and pipelines as code, and CI deploys it.",
+    "tasks": [
+      "Create a Databricks Asset Bundle for the pipeline and job",
+      "Validate and deploy it with the Databricks CLI",
+      "Store the Databricks token as a GitHub secret",
+      "Extend GitHub Actions: run pytest, then deploy the bundle on main",
+      "Screenshot the green Actions run",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Green GitHub Actions run",
+    "milestone": false,
+    "own_server": "Pull the repository on the VM and run pytest there: the same tests pass on your laptop, in GitHub Actions and on your own server."
+  },
+  {
+    "n": 7,
+    "date": "2026-12-22",
+    "title": "Buffer and public polish",
+    "skills": [
+      "Technical communication"
+    ],
+    "bridge": "No new topic: finish anything left from days 1-6.",
+    "tasks": [
+      "Finish any unticked task from days 1-6",
+      "Update README: status, how to run on Databricks, screenshots",
+      "Update the architecture diagram to what is actually built",
+      "Draft LinkedIn milestone post 2",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "README on GitHub and LinkedIn post 2",
+    "milestone": true
+  },
+  {
+    "n": 8,
+    "date": "2026-12-23",
+    "title": "Azure account, Azure OpenAI and document chunks",
+    "skills": [
+      "Azure",
+      "Azure OpenAI",
+      "Embeddings",
+      "Unstructured data"
+    ],
+    "bridge": "If you've used a cloud portal and resource groups: today adds Azure OpenAI model deployments.",
+    "tasks": [
+      "Account check: can this subscription create a resource group, Key Vault and Azure OpenAI?",
+      "Set budget alerts at US$50, US$100 and US$150",
+      "Deploy a chat model and an embedding model in Azure OpenAI",
+      "Parse and chunk the AER spike report and AEMO procedures into a Delta table",
+      "Embed the chunks and store the vectors",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Chunks table with embeddings screenshot",
+    "milestone": false
+  },
+  {
+    "n": 9,
+    "date": "2026-12-24",
+    "title": "Azure AI Search index and retrieval",
+    "skills": [
+      "Azure AI Search",
+      "Vector databases",
+      "RAG",
+      "REST APIs"
+    ],
+    "bridge": "If you've called a REST API: Azure AI Search is a REST service you send documents and queries to.",
+    "tasks": [
+      "Create an Azure AI Search service (free tier)",
+      "Create an index with text, vector and source fields",
+      "Load the chunks and vectors",
+      "Compare keyword, vector and hybrid search on five questions",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Search results screenshot",
+    "milestone": false
+  },
+  {
+    "n": 10,
+    "date": "2026-12-25",
+    "title": "Assistant with tools and citations",
+    "skills": [
+      "RAG",
+      "Agentic AI",
+      "LLMs",
+      "MLflow"
+    ],
+    "bridge": "If you've built a REST API: this one answers questions by calling tools instead of reading a database directly.",
+    "tasks": [
+      "Write two tools: search documents, and run SQL on Gold tables",
+      "Build the assistant loop with tool calling; every answer cites its sources",
+      "Answer the demo question about 12 June 2025",
+      "Run a 10-question set and log the results in MLflow",
+      "Draft LinkedIn milestone post 3",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Demo answer with citations and LinkedIn post 3",
+    "milestone": true
+  },
+  {
+    "n": 11,
+    "date": "2026-12-26",
+    "title": "Terraform builds the Azure platform",
+    "skills": [
+      "Terraform",
+      "Azure Data Lake",
+      "Key Vault",
+      "Security"
+    ],
+    "bridge": "If you've written infrastructure as code (Terraform, Pulumi, CloudFormation) or set up a private network: the same ideas, on Azure.",
+    "tasks": [
+      "Check the vCPU quota for Azure Databricks",
+      "Write Terraform for resource group, ADLS Gen2, Key Vault, Data Factory and Azure Databricks",
+      "Run `terraform plan` and `terraform apply`",
+      "Store secrets in Key Vault, not in code",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "`terraform apply` output",
+    "milestone": false
+  },
+  {
+    "n": 12,
+    "date": "2026-12-27",
+    "title": "Data Factory runs the pipeline on Azure Databricks",
+    "skills": [
+      "Azure Data Factory",
+      "Azure Databricks",
+      "Cost control"
+    ],
+    "bridge": "If you've combined storage, compute and triggers in the cloud: Data Factory moves the files and starts the job.",
+    "tasks": [
+      "Data Factory copies AEMO files into ADLS",
+      "Add the Azure target to the Asset Bundle and deploy",
+      "Data Factory triggers the job on Azure Databricks; check the Gold tables",
+      "Screenshot the Data Factory run",
+      "Run `terraform destroy` and check the cost in Cost Management",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Data Factory run and destroy output",
+    "milestone": false,
+    "own_server": "Compare your free 1 GB VM with the Azure Databricks cluster VMs you paid for by the hour: speed, effort and cost. When is managed worth paying for?"
+  },
+  {
+    "n": 13,
+    "date": "2026-12-28",
+    "title": "Buffer, README and demo video",
+    "skills": [
+      "Technical communication"
+    ],
+    "bridge": "No new topic: finish anything left from days 8-12.",
+    "tasks": [
+      "Finish any unticked task from days 8-12",
+      "Final README with architecture, setup and costs",
+      "Record a 3-minute demo video",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Demo video link",
+    "milestone": false
+  },
+  {
+    "n": 14,
+    "date": "2026-12-29",
+    "title": "Publish and tell the story",
+    "skills": [
+      "Stakeholder communication"
+    ],
+    "bridge": "No new topic: write up what you built.",
+    "tasks": [
+      "Finish the /lakehouse page and push the personal site",
+      "Move Databricks and Azure from Currently learning to Projects on the CV",
+      "Write one short story per day: the problem, what you did, the result",
+      "Draft LinkedIn milestone post 4",
+      "Fill proof link, built and learned"
+    ],
+    "proof": "Live /lakehouse page and LinkedIn post 4",
+    "milestone": true
+  }
+]
