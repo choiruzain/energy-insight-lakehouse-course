@@ -1,0 +1,27 @@
+# The Day 4 Job: refresh the pipeline, then check for missing days.
+resources:
+  jobs:
+    nem_daily:
+      name: nem_daily
+      max_concurrent_runs: 1
+      # Same as the Job you built on Day 4: start fast on serverless
+      performance_target: PERFORMANCE_OPTIMIZED
+      # Daily, but paused: it only runs when you click Run now
+      triggers:
+        - pause_status: PAUSED
+          periodic:
+            interval: 1
+            unit: DAYS
+      # Email whoever deployed the bundle if a run fails
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      tasks:
+        - task_key: refresh_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.nem_quality.id}
+        - task_key: check_missing_days
+          depends_on:
+            - task_key: refresh_pipeline
+          notebook_task:
+            notebook_path: ../notebooks/day04_check.py

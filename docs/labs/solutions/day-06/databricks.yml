@@ -1,0 +1,19 @@
+# Asset Bundle: the pipeline and the Job, described as code.
+# The workspace address comes from your CLI sign-in or the DATABRICKS_HOST secret, never from this file.
+bundle:
+  name: energy_insight
+
+include:
+  - resources/*.yml
+
+# Upload only the code the pipeline and Job run, not notes or screenshots
+sync:
+  paths:
+    - notebooks
+
+targets:
+  prod:
+    mode: production
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
