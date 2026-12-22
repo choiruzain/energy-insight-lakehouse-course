@@ -28,5 +28,5 @@ curriculum:
 lab:  ## make lab DAY=1
 	$(SK) lab $(DAY)
 .PHONY: site
-site:  ## rebuild personal-site/public/lakehouse from sprint/progress.json
+site:  ## rebuild a project progress page from sprint/progress.json
 	$(SK) site

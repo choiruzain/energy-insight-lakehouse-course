@@ -13,6 +13,7 @@ derby.log
 PROJECT.md
 prototype/
 docs/*.md
+!docs/teaching-design.md
 docs/screenshots/
 
 # Plan execution scratch

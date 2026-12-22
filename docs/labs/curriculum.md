@@ -2,6 +2,25 @@
 
 Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not edit by hand.
 
+## What you'll be able to do
+
+By the end of the course:
+
+| You can | Taught on |
+|---|---|
+| Run Spark on your own cloud VM (IaaS) and in Databricks (PaaS), and explain the difference | Days 0, 1 |
+| Build a Databricks lakehouse that loads only new files | Days 1-3 |
+| Check data quality, so no row disappears without a reason | Days 1, 3 |
+| Design tables for analysis, speed up a query and build a dashboard | Day 4 |
+| Schedule a pipeline, get an alert when it fails and spot missing data | Day 4 |
+| Control who can see data, and trace where it came from | Day 5 |
+| Test and deploy a pipeline automatically | Day 6 |
+| Prepare documents for AI, and search them by meaning | Days 8, 9 |
+| Build an AI assistant that uses tables and documents, and shows its sources | Day 10 |
+| Create and delete an Azure data platform with Terraform, and watch the cost | Days 11, 12 |
+| Train a small machine learning model, and compare it fairly with a simple guess | Day 13 |
+| Explain your work clearly to other people | Days 7, 13, 14 |
+
 ## Day 1 · 16 Dec · Databricks workspace and Unity Catalog basics
 
 **Skills:** Databricks, Unity Catalog, PySpark  
@@ -46,11 +65,11 @@ Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not e
 - [ ] Screenshot the pipeline graph with quality metrics
 - [ ] Fill proof link, built and learned
 
-## Day 4 · 19 Dec · Gold model, dashboard and scheduled job · LinkedIn milestone
+## Day 4 · 19 Dec · Gold model, dashboard and scheduled job
 
-**Skills:** Data modelling, Advanced SQL, Databricks SQL, Jobs  
+**Skills:** Data modelling, Advanced SQL, Databricks SQL, Jobs, Monitoring  
 **Bridge:** If you've run code on a schedule with serverless functions (AWS Lambda, Azure Functions): a Databricks Job runs the whole pipeline on a schedule.  
-**Proof:** Dashboard screenshot and LinkedIn post 1
+**Proof:** Dashboard screenshot
 
 **On your own server (optional):** Schedule the same pipeline script on the VM with cron, and compare it with the Databricks Job: what does the managed scheduler do for you (retries, history, alerts)?
 
@@ -58,7 +77,7 @@ Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not e
 - [ ] Apply liquid clustering or OPTIMIZE and compare a query before and after
 - [ ] Build a Databricks SQL dashboard with three charts
 - [ ] Schedule the pipeline as a Job (paused outside demo windows)
-- [ ] Draft LinkedIn milestone post 1
+- [ ] Monitor the Job: send an alert when it fails, and check that no day of data is missing
 - [ ] Fill proof link, built and learned
 
 ## Day 5 · 20 Dec · Governance in Unity Catalog
@@ -88,16 +107,15 @@ Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not e
 - [ ] Screenshot the green Actions run
 - [ ] Fill proof link, built and learned
 
-## Day 7 · 22 Dec · Buffer and public polish · LinkedIn milestone
+## Day 7 · 22 Dec · Buffer and public polish
 
 **Skills:** Technical communication  
 **Bridge:** No new topic: finish anything left from days 1-6.  
-**Proof:** README on GitHub and LinkedIn post 2
+**Proof:** README on GitHub
 
 - [ ] Finish any unticked task from days 1-6
 - [ ] Update README: status, how to run on Databricks, screenshots
 - [ ] Update the architecture diagram to what is actually built
-- [ ] Draft LinkedIn milestone post 2
 - [ ] Fill proof link, built and learned
 
 ## Day 8 · 23 Dec · Azure account, Azure OpenAI and document chunks
@@ -125,17 +143,16 @@ Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not e
 - [ ] Compare keyword, vector and hybrid search on five questions
 - [ ] Fill proof link, built and learned
 
-## Day 10 · 25 Dec · Assistant with tools and citations · LinkedIn milestone
+## Day 10 · 25 Dec · Assistant with tools and citations
 
 **Skills:** RAG, Agentic AI, LLMs, MLflow  
 **Bridge:** If you've built a REST API: this one answers questions by calling tools instead of reading a database directly.  
-**Proof:** Demo answer with citations and LinkedIn post 3
+**Proof:** Demo answer with citations
 
 - [ ] Write two tools: search documents, and run SQL on Gold tables
 - [ ] Build the assistant loop with tool calling; every answer cites its sources
 - [ ] Answer the demo question about 12 June 2025
 - [ ] Run a 10-question set and log the results in MLflow
-- [ ] Draft LinkedIn milestone post 3
 - [ ] Fill proof link, built and learned
 
 ## Day 11 · 26 Dec · Terraform builds the Azure platform
@@ -165,25 +182,24 @@ Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not e
 - [ ] Run `terraform destroy` and check the cost in Cost Management
 - [ ] Fill proof link, built and learned
 
-## Day 13 · 28 Dec · Buffer, README and demo video
+## Day 13 · 28 Dec · Machine learning, README and demo video
 
-**Skills:** Technical communication  
-**Bridge:** No new topic: finish anything left from days 8-12.  
-**Proof:** Demo video link
+**Skills:** Machine learning, MLflow, Technical communication  
+**Bridge:** If you've used Python to fit a trend line: a model does the same job, and MLflow keeps a record of each try. Use any time left to finish days 8-12.  
+**Proof:** MLflow comparison screenshot and demo video link
 
 - [ ] Finish any unticked task from days 8-12
+- [ ] Predict the next day's peak demand from the Gold table, compare it with a simple guess, and log both in MLflow
 - [ ] Final README with architecture, setup and costs
 - [ ] Record a 3-minute demo video
 - [ ] Fill proof link, built and learned
 
-## Day 14 · 29 Dec · Publish and tell the story · LinkedIn milestone
+## Day 14 · 29 Dec · Publish and tell the story
 
 **Skills:** Stakeholder communication  
 **Bridge:** No new topic: write up what you built.  
-**Proof:** Live /lakehouse page and LinkedIn post 4
+**Proof:** Live project page
 
-- [ ] Finish the /lakehouse page and push the personal site
-- [ ] Move Databricks and Azure from Currently learning to Projects on the CV
+- [ ] Publish a project page for your lakehouse with GitHub Pages
 - [ ] Write one short story per day: the problem, what you did, the result
-- [ ] Draft LinkedIn milestone post 4
 - [ ] Fill proof link, built and learned

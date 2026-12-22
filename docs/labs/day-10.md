@@ -5,7 +5,7 @@
 Energy Insight Lakehouse, 14-day build. About 8 hours. 2026-12-25. **Draft outline:** the full step-by-step instructions and screenshots are added on the day.
 
 ## Goal
-Assistant with tools and citations. By the end of the day you have: **Demo answer with citations and LinkedIn post 3**.
+Assistant with tools and citations. By the end of the day you have: **Demo answer with citations**.
 
 ## Skills this proves
 - **RAG**
@@ -46,19 +46,13 @@ If you've built a REST API: this one answers questions by calling tools instead 
 
 > Screenshot: `img/day-10/04-run-a-10-question.png`
 
-### 5. Draft LinkedIn milestone post 3
+### 5. Fill proof link, built and learned
 
 *Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
-> Screenshot: `img/day-10/05-draft-linkedin-milestone-post.png`
+> Screenshot: `img/day-10/05-fill-proof-link-built.png`
 
-### 6. Fill proof link, built and learned
-
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
-
-> Screenshot: `img/day-10/06-fill-proof-link-built.png`
-
-### 7. Close the day
+### 6. Close the day
 1. Put your screenshots in `notes/day-10/`. Check that each shows **no** email, account ID, key or address. Crop or blur if it does.
 2. Write `notes/day-10/notes.md`: what surprised you, what went wrong and how you fixed it.
 3. Close today's Issue with:

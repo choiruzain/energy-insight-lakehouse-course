@@ -1,9 +1,23 @@
 # Energy Insight Lakehouse
 
-Explains electricity price spikes in Victoria, Australia, using public market data and the regulator's reports.
+[![Tests](https://github.com/choiruzain/energy-insight-lakehouse-course/actions/workflows/tests.yml/badge.svg)](https://github.com/choiruzain/energy-insight-lakehouse-course/actions/workflows/tests.yml)
+
+A free 14-day course: build a data lakehouse in Databricks that explains why electricity in Victoria, Australia, hit $17,500 per MWh, using real public market data and the regulator's reports.
+
+## What you'll build
+
+![What learners build by Day 7: AEMO files flow through Bronze, a quality-checked pipeline, Silver and Gold tables to a dashboard. A scheduled Job runs it, and GitHub Actions deploys it. Planned parts are dashed](docs/labs/solutions/day-07/architecture-built.png)
+
+By the end of Day 7 you have:
+- Bronze, Silver and Gold tables for a year of 5-minute prices and demand across 5 regions, with quality rules and a table of rejected rows.
+- A dashboard, a Job with a missing-day check and a failure alert (scheduled daily but paused, so it runs when you choose), and Gold-only access for a reader group.
+- The pipeline written as code and deployed by GitHub Actions after the tests pass.
+- A public GitHub repository with proof for every day.
+
+**Time:** about 3 to 8 hours a day, plus 2 to 3 hours for the optional Day 0. **Cost:** $0, on free tiers. **You need:** a computer (Mac or Windows) and some Python or SQL. See [how the course is designed](docs/teaching-design.md).
 
 ## Start the course here
-A 14-day build in Databricks Free Edition, at no cost. Each finished day has a lab sheet with every step, screenshots, and a check that it worked.
+Each finished day has a lab sheet with every step, screenshots, and a check that it worked.
 
 1. [Day 0](docs/labs/day-00.md) sets up a free Linux server, used as a backup and for the optional "On your own server" tasks. [Day 1](docs/labs/day-01.md) sets up Databricks, Git and GitHub, and starts the build.
 2. Then follow the days in order: [2](docs/labs/day-02.md), [3](docs/labs/day-03.md), [4](docs/labs/day-04.md), [5](docs/labs/day-05.md), [6](docs/labs/day-06.md), [7](docs/labs/day-07.md).
@@ -45,6 +59,9 @@ make chart   # draw the chart above
 The tables follow three layers: **Bronze** keeps the rows as published, **Silver** holds clean rows, and **Gold** has one row per day.
 
 ![Planned design](docs/images/architecture.jpg)
+
+## Licence
+The lab sheets and images are CC BY 4.0 ([details](LICENSE-docs.md)): you may reuse and adapt them with credit. The code is MIT ([LICENSE](LICENSE)). What changed and why: [changelog](CHANGELOG.md).
 
 ## Sources
 - Price and demand: Australian Energy Market Operator (AEMO). The data is not stored in this repo; `make data` downloads it.

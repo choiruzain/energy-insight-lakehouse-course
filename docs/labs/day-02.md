@@ -307,6 +307,8 @@ git switch -c day-02
 cp -n ~/Downloads/day02_autoloader.py notebooks/
 ```
 
+Windows (PowerShell): `if (-not (Test-Path notebooks/day02_autoloader.py)) { Copy-Item ~/Downloads/day02_autoloader.py notebooks/ }`
+
 In your editor, paste the JSON line into `tests/bronze_schema.json` and save. Create `tests/test_bronze_schema.py` beside it with this code.
 
 ```python
