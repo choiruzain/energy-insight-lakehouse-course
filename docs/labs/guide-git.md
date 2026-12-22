@@ -51,7 +51,11 @@ A window asks to install the tools: click **Install** and accept Apple's licence
 **Windows**
 1. Open `https://git-scm.com/downloads` → **Windows** → download the installer.
 2. Run it and keep the suggested settings on every screen. It installs **Git**, **Git Bash** (a terminal where this guide's commands work as written) and the **Git Credential Manager** (signs you in to GitHub in the browser).
-3. Close and reopen PowerShell, then run `git --version` again.
+3. Close and reopen PowerShell, then run this again:
+
+   ```bash
+   git --version
+   ```
 
 **Linux (Ubuntu)**
 
@@ -60,7 +64,13 @@ A window asks to install the tools: click **Install** and accept Apple's licence
 sudo apt update && sudo apt install -y git
 ```
 
-**Check it worked:** `git --version` prints a version number.
+**Check it worked:** run
+
+```bash
+git --version
+```
+
+You should see a version number, such as `git version 2.50.1`.
 
 **Set your name and email.** Every commit records who made it. Set this once per computer:
 
@@ -92,7 +102,13 @@ gh auth login
 
 GitHub doesn't accept your account password for `git push`: it needs a browser sign-in like this, or a token. Never paste a token into a file in your project.
 
-**Check it worked:** `gh auth status` says **Logged in to github.com**.
+**Check it worked:** run
+
+```bash
+gh auth status
+```
+
+You should see **Logged in to github.com**.
 
 ### 1. Go to your project folder and see where you are (5 min)
 
@@ -107,7 +123,14 @@ pwd
 git branch
 ```
 
-**Check it worked:** `pwd` prints your project folder, and `git branch` shows something like:
+**Check it worked:** run
+
+```bash
+pwd
+git branch
+```
+
+You should see your project folder, then something like:
 
 ```text
   main
@@ -179,7 +202,13 @@ git commit -m "Finish Day 0 lab with screenshots"
 git log --oneline -3
 ```
 
-**Check it worked:** your new commit is at the top of `git log`, with a short code such as `f1ec489` in front of it. That code is the commit's ID.
+**Check it worked:** run
+
+```bash
+git log --oneline -3
+```
+
+You should see your new commit at the top, with a short code such as `f1ec489` in front of it. That code is the commit's ID.
 
 A good message says **what** changed in the first line (under about 70 characters). If you need more, leave out `-m` and Git opens an editor for a longer message.
 
@@ -198,7 +227,13 @@ git fetch origin
 git status -sb
 ```
 
-**Check it worked:** `git remote -v` shows **your** repository's address. Before you push, check on GitHub whether the repository is **Private** or **Public** (the label next to its name): a push to a public repository is visible to everyone at once.
+**Check it worked:** run
+
+```bash
+git remote -v
+```
+
+You should see **your** repository's address. Before you push, check on GitHub whether the repository is **Private** or **Public** (the label next to its name): a push to a public repository is visible to everyone at once.
 
 ### 7. Push your branch to GitHub (5 min)
 
@@ -209,7 +244,13 @@ git push -u origin sprint-kit
 
 The first time, Git may ask you to sign in to GitHub in the browser. Do that yourself.
 
-**Check it worked:** the last lines say `* [new branch] sprint-kit -> sprint-kit`, and `git status -sb` now shows `## sprint-kit...origin/sprint-kit` with no "ahead".
+**Check it worked:** the last lines say `* [new branch] sprint-kit -> sprint-kit`. Then run
+
+```bash
+git status -sb
+```
+
+You should see `## sprint-kit...origin/sprint-kit`, with no "ahead".
 
 ### 8. Open a pull request on GitHub (10 min)
 A pull request (PR) asks to merge your branch into `main`. Do it in the browser, so you can see every change:
@@ -238,7 +279,13 @@ git pull
 git log --oneline -3
 ```
 
-**Check it worked:** the top of `git log` shows the merge (for example `Merge pull request #1 from …/sprint-kit`).
+**Check it worked:** run
+
+```bash
+git log --oneline -3
+```
+
+You should see the merge at the top (for example `Merge pull request #1 from …/sprint-kit`).
 
 ![git switch main: Switched to branch 'main'; Your branch is ahead of 'origin/main' by 2 commits](img/guide-git/g-04-switch-main.png)
 
@@ -247,7 +294,12 @@ git log --oneline -3
 To keep working on the branch afterwards, `git switch sprint-kit`. Or start a new branch for the next piece of work: `git switch -c day-01`.
 
 ## Clean up and cost
-- Nothing to clean up. A branch that has been merged can be deleted on GitHub (the PR page offers a **Delete branch** button) and on your computer with `git branch -d sprint-kit`. Deleting a merged branch loses nothing: its commits are in `main`.
+- Nothing to clean up. A branch that has been merged can be deleted on GitHub (the PR page offers a **Delete branch** button) and on your computer with the command below. Deleting a merged branch loses nothing: its commits are in `main`.
+
+```bash
+# Delete the merged branch on your computer
+git branch -d sprint-kit
+```
 - Cost: **$0**.
 
 ## What I learned

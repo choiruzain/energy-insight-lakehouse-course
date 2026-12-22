@@ -21,25 +21,25 @@ No new topic: finish anything left from days 8-12.
 
 ### 1. Finish any unticked task from days 8-12
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-13/01-finish-any-unticked-task.png`
 
 ### 2. Final README with architecture, setup and costs
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-13/02-final-readme-with-architecture.png`
 
 ### 3. Record a 3-minute demo video
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-13/03-record-a-3-minute.png`
 
 ### 4. Fill proof link, built and learned
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-13/04-fill-proof-link-built.png`
 

@@ -24,37 +24,37 @@ If you've used a cloud portal and resource groups: today adds Azure OpenAI model
 
 ### 1. Account check: can this subscription create a resource group, Key Vault and Azure OpenAI?
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-08/01-account-check-can-this.png`
 
 ### 2. Set budget alerts at US$50, US$100 and US$150
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-08/02-set-budget-alerts-at.png`
 
 ### 3. Deploy a chat model and an embedding model in Azure OpenAI
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-08/03-deploy-a-chat-model.png`
 
 ### 4. Parse and chunk the AER spike report and AEMO procedures into a Delta table
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-08/04-parse-and-chunk-the.png`
 
 ### 5. Embed the chunks and store the vectors
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-08/05-embed-the-chunks-and.png`
 
 ### 6. Fill proof link, built and learned
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-08/06-fill-proof-link-built.png`
 
