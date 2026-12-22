@@ -18,19 +18,6 @@ Trace seven readings through a pipeline. Then check a full year across five regi
 Day 2 stopped the same file loading twice. Two different files can still contain the same reading. Today you check the region and interval together.
 
 ## Before you start
-In your work repository on GitHub, click **Issues → New issue** now. Paste the title and checklist below. Click **Create** and record the Issue number. Tick each box as you finish.
-
-```text
-Day 3 – Check NEM readings and save price spikes
-```
-
-```text
-- [ ] Trace seven practice rows and save the quality metrics
-- [ ] Check a year of Silver and Gold data
-- [ ] Run MERGE twice and compare Victoria with Day 1
-- [ ] Merge one pull request with both files and notes
-```
-
 In Databricks click **New → Notebook**. Name it `day03_quality`, choose Python and serverless compute. Use **Shift+Enter** to run each cell. Button labels may vary in your workspace.
 
 ```python
@@ -440,43 +427,20 @@ VIC1 has 25 qualifying half-hours across the full year. The date filter narrows 
 
 If you saved the earlier screenshots, use the completed graph and **Tables** panel from Step 3b alongside the Silver results from Step 2c. The practice run dropped five readings. The real run met all six checks and the Silver rule, with zero rejected readings.
 
-### 6. Fill proof link, built and learned
+### 6. Save the pipeline and the notebook to GitHub
 
-**6a.** In Terminal start from your up-to-date work repository on main. Stop if there are unrelated changes.
+**6a.** In Terminal, open your work repository.
 
 ```bash
 # Open your work repository.
 cd ~/Documents/energy-insight-lakehouse-work
 ```
 
-```bash
-# Check the branch and working files.
-git status
-```
+**6b.** Copy the tested pipeline file to `notebooks/nem_quality.py`. In the notebook choose **File → Export → Source** and save as `notebooks/day03_quality.py`. Check both files for private details: email addresses, workspace links, IDs and keys.
 
 ```bash
-# Use one branch for code and evidence.
-git switch -c day-03
-```
-
-```bash
-# Prepare the evidence folder.
-mkdir -p notes/day-03
-```
-
-**6b.** Copy the tested pipeline file to `notebooks/nem_quality.py`. In the notebook choose **File → Export → Source** and save as `notebooks/day03_quality.py`. Check both files for private details. Save the redacted captures and `notes.md` in `notes/day-03/`. Record actual counts, any surprise and how you fixed it. Use a relative link to your graph.
-
-```text
-Proof: [Graph](graph.png)
-Built: <what you built and checked>
-Learned: <three to five sentences in your own words>
-```
-
-**6c.** Name the graph `graph.png`. Review the files before publishing.
-
-```bash
-# Stage both sources and the notes.
-git add notebooks/nem_quality.py notebooks/day03_quality.py notes/day-03
+# Stage both sources.
+git add notebooks/nem_quality.py notebooks/day03_quality.py
 ```
 
 ```bash
@@ -484,67 +448,31 @@ git add notebooks/nem_quality.py notebooks/day03_quality.py notes/day-03
 git diff --cached --stat
 ```
 
-You should see only the two sources and Day 3 notes and images.
+You should see only the two sources.
 
 ```bash
 # Save one commit.
-git commit -m "Check NEM readings and merge price spikes"
+git commit -m "Day 3: check NEM readings and merge price spikes"
 ```
 
 ```bash
-# Publish the branch.
-git push -u origin day-03
+# Send it to GitHub.
+git push
 ```
+
+**Check it worked:** run
 
 ```bash
-# Open one pull request.
-gh pr create --base main --fill
+# Check GitHub has everything.
+git status -sb
 ```
 
-**Check it worked:** Copy the pull request link and open **Files changed**. Check both sources, the notes and the graph link.
+You should see `main...origin/main` with nothing ahead or behind.
 
-### 7. Close the day
-
-**7a.** Wait for checks. Stop if any fail.
-
-```bash
-# Watch the pull request checks.
-gh pr checks --watch
-```
-
-You should see passing checks.
-
-```bash
-# Merge the reviewed pull request.
-gh pr merge --merge
-```
-
-**7b.** Merge is for pull requests. Close is for Issues. Tick the completed boxes in the Issue.
-
-First, find the two values you need. Run these from your work repository, still on today's branch:
-
-```bash
-# List your Issues and note today's number (the first column)
-gh issue list --state all
-```
-
-```bash
-# Print the proof link
-echo "$(gh pr view --json url -q .url)"
-```
-
-If `gh issue list` shows no Issue for today, create it first with `gh issue create`.
-
-```bash
-# Close the Issue with evidence.
-gh issue close NUMBER --comment 'Proof: <pull request URL>
-Built: <your results>
-Learned: <your reflection>'
-```
-
-Put your real number in place of `NUMBER` and your link in place of the text in `< >`. If you leave the word `NUMBER`, GitHub answers `invalid issue format: "NUMBER"` and nothing is closed.
-
-**Check it worked:** On GitHub look for **Merged** on the pull request and **Closed** on the Issue. Follow the proof link.
+### 7. Finish the day
+1. Check you have the numbers: **525600** rows in Silver and **0** in `rejected_nem`; the first MERGE inserted **154** rows and the second changed **0**; Victoria has **15** from April to June 2025, as on Day 1.
+2. Check each screenshot you kept shows **no** email, workspace address, account ID or token.
+3. Write 3 to 5 sentences under **What I learned** below: what each expectation caught in the practice rows, and why MERGE is safe to re-run.
 
 ## Clean up and cost
 Free Edition costs $0. Keep the pipeline and all real tables for Day 4. Confirm the configuration still points to `workspace.grid.bronze_nem`. Only after the real run, run this final cell.

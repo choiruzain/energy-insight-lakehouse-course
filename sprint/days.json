@@ -16,7 +16,7 @@
       "Load three months of AEMO price and demand data for Victoria into the volume",
       "Build Bronze, Silver and Gold tables in a notebook, with no rows lost",
       "Confirm 15 half-hours above $5,000 in Victoria, April to June 2025",
-      "Save the notebook to GitHub and fill proof link, built and learned"
+      "Save the notebook to your copy of the repository"
     ],
     "proof": "Notebook on GitHub and the AER match (15)",
     "milestone": false,
@@ -28,6 +28,7 @@
     "title": "Bronze ingestion with Auto Loader",
     "skills": [
       "Auto Loader",
+      "Structured Streaming",
       "Delta Lake",
       "Batch and incremental ingestion"
     ],
@@ -37,8 +38,7 @@
       "Write the Auto Loader ingestion into a Bronze Delta table with file name and load time columns",
       "Run it twice and show the second run loads zero new files",
       "Show Delta history and query an older version (time travel)",
-      "Commit the ingestion code and a test for the schema",
-      "Fill proof link, built and learned"
+      "Save the ingestion code and a test for the schema"
     ],
     "proof": "Bronze table and Delta history screenshot",
     "milestone": false,
@@ -60,8 +60,7 @@
       "Add expectations for missing values, duplicates, bad dates and price range",
       "Keep rejected rows in their own table with the reason",
       "Use MERGE so re-running the pipeline does not duplicate rows",
-      "Screenshot the pipeline graph with quality metrics",
-      "Fill proof link, built and learned"
+      "Screenshot the pipeline graph with quality metrics"
     ],
     "proof": "Pipeline graph with data quality metrics",
     "milestone": false
@@ -83,8 +82,7 @@
       "Apply liquid clustering or OPTIMIZE and compare a query before and after",
       "Build a Databricks SQL dashboard with three charts",
       "Schedule the pipeline as a Job (paused outside demo windows)",
-      "Monitor the Job: send an alert when it fails, and check that no day of data is missing",
-      "Fill proof link, built and learned"
+      "Monitor the Job: send an alert when it fails, and check that no day of data is missing"
     ],
     "proof": "Dashboard screenshot",
     "milestone": true,
@@ -104,8 +102,7 @@
       "Add table and column comments to Silver and Gold",
       "Tag columns (for example `source=AEMO`, `pii=false`)",
       "Create a reader group and grant it SELECT on Gold only",
-      "Show the lineage graph from raw file to Gold table",
-      "Fill proof link, built and learned"
+      "Show the lineage graph from raw file to Gold table"
     ],
     "proof": "Lineage graph screenshot",
     "milestone": false
@@ -126,8 +123,7 @@
       "Validate and deploy it with the Databricks CLI",
       "Store the Databricks token as a GitHub secret",
       "Extend GitHub Actions: run pytest, then deploy the bundle on main",
-      "Screenshot the green Actions run",
-      "Fill proof link, built and learned"
+      "Screenshot the green Actions run"
     ],
     "proof": "Green GitHub Actions run",
     "milestone": false,
@@ -144,8 +140,7 @@
     "tasks": [
       "Finish any unticked task from days 1-6",
       "Update README: status, how to run on Databricks, screenshots",
-      "Update the architecture diagram to what is actually built",
-      "Fill proof link, built and learned"
+      "Update the architecture diagram to what is actually built"
     ],
     "proof": "README on GitHub",
     "milestone": true
@@ -166,8 +161,7 @@
       "Set budget alerts at US$50, US$100 and US$150",
       "Deploy a chat model and an embedding model in Azure OpenAI",
       "Parse and chunk the AER spike report and AEMO procedures into a Delta table",
-      "Embed the chunks and store the vectors",
-      "Fill proof link, built and learned"
+      "Embed the chunks and store the vectors"
     ],
     "proof": "Chunks table with embeddings screenshot",
     "milestone": false
@@ -187,8 +181,7 @@
       "Create an Azure AI Search service (free tier)",
       "Create an index with text, vector and source fields",
       "Load the chunks and vectors",
-      "Compare keyword, vector and hybrid search on five questions",
-      "Fill proof link, built and learned"
+      "Compare keyword, vector and hybrid search on five questions"
     ],
     "proof": "Search results screenshot",
     "milestone": false
@@ -208,8 +201,7 @@
       "Write two tools: search documents, and run SQL on Gold tables",
       "Build the assistant loop with tool calling; every answer cites its sources",
       "Answer the demo question about 12 June 2025",
-      "Run a 10-question set and log the results in MLflow",
-      "Fill proof link, built and learned"
+      "Run a 10-question set and log the results in MLflow"
     ],
     "proof": "Demo answer with citations",
     "milestone": true
@@ -229,8 +221,7 @@
       "Check the vCPU quota for Azure Databricks",
       "Write Terraform for resource group, ADLS Gen2, Key Vault, Data Factory and Azure Databricks",
       "Run `terraform plan` and `terraform apply`",
-      "Store secrets in Key Vault, not in code",
-      "Fill proof link, built and learned"
+      "Store secrets in Key Vault, not in code"
     ],
     "proof": "`terraform apply` output",
     "milestone": false
@@ -250,8 +241,7 @@
       "Add the Azure target to the Asset Bundle and deploy",
       "Data Factory triggers the job on Azure Databricks; check the Gold tables",
       "Screenshot the Data Factory run",
-      "Run `terraform destroy` and check the cost in Cost Management",
-      "Fill proof link, built and learned"
+      "Run `terraform destroy` and check the cost in Cost Management"
     ],
     "proof": "Data Factory run and destroy output",
     "milestone": false,
@@ -271,8 +261,7 @@
       "Finish any unticked task from days 8-12",
       "Predict the next day's peak demand from the Gold table, compare it with a simple guess, and log both in MLflow",
       "Final README with architecture, setup and costs",
-      "Record a 3-minute demo video",
-      "Fill proof link, built and learned"
+      "Record a 3-minute demo video"
     ],
     "proof": "MLflow comparison screenshot and demo video link",
     "milestone": false
@@ -287,8 +276,7 @@
     "bridge": "No new topic: write up what you built.",
     "tasks": [
       "Publish a project page for your lakehouse with GitHub Pages",
-      "Write one short story per day: the problem, what you did, the result",
-      "Fill proof link, built and learned"
+      "Write one short story per day: the problem, what you did, the result"
     ],
     "proof": "Live project page",
     "milestone": true

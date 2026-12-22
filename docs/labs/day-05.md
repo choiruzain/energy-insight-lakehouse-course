@@ -21,7 +21,6 @@ If you've used cloud identity and access (IAM roles, user pools): Unity Catalog 
 
 ## Before you start
 - Day 4 finished: `gold_monthly_nem` exists and `nem_quality` has run.
-- Create today's Issue, inside your work repository folder: `gh issue create --title "Day 5: Governance in Unity Catalog" --body "What I build today"`.
 - Cost today: **$0**.
 
 **Governance is three questions.** What is this data? (comments and tags) Who may use it? (grants) Where did it come from? (lineage) Today answers each one in order.
@@ -204,9 +203,9 @@ You can see the same in the Catalog: open `gold_daily_nem` → **Permissions**.
 
 **Read the graph like a detective.** Ours also shows `bronze_nem_practice` feeding `checked_nem`. That's the practice table from Day 3, still connected. Lineage shows forgotten clutter as well as the main path. The clean-up below drops the table. The graph will still show it for a while, because lineage keeps a year of history: it records what *happened*, not only what exists now.
 
-### 5. Fill proof link, built and learned (1 hour)
+### 5. Save today's notebook to GitHub (20 min)
 
-**5a.** Export `day05_governance` (**File → Export → Source file**) into `notebooks/` in your work repository. Put your notes and redacted screenshots in `notes/day-05/`. Check every screenshot for your email address: the lineage boxes and the account menu both show it.
+**5a.** Export `day05_governance` (**File → Export → Source file**) into `notebooks/` in your work repository. Check it for private details: email addresses, workspace links, IDs and keys. If you keep screenshots, check each for your email address: the lineage boxes and the account menu both show it.
 
 ```bash
 # Open your work repository
@@ -214,77 +213,32 @@ cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
-# Start from an up-to-date main
-git switch main
+# Stage today's notebook
+git add notebooks/day05_governance.py
 ```
 
 ```bash
-# Bring down the latest work
-git pull --ff-only
-```
-
-```bash
-# One branch for today
-git switch -c day-05
-```
-
-```bash
-# Stage today's files only
-git add notebooks/day05_governance.py notes/day-05
-```
-
-```bash
-# Check the list: only today's files, each starting with A
+# Check the list
 git status --short
 ```
 
+You should see only `notebooks/day05_governance.py`.
+
 ```bash
-# Save the change
+# Save it
 git commit -m "Day 5: governance in Unity Catalog"
 ```
 
 ```bash
-# Publish the branch
-git push -u origin day-05
+# Send it to GitHub
+git push
 ```
 
-```bash
-# Open one pull request
-gh pr create --base main --fill
-```
+**Check it worked:** `git status -sb` shows `main...origin/main` with nothing ahead or behind.
 
-```bash
-# Wait for the tests
-gh pr checks --watch
-```
-
-```bash
-# Merge the pull request
-gh pr merge --merge
-```
-
-**5b. Close the Issue.** First find the two values you need:
-
-```bash
-# List your Issues and note today's number (the first column)
-gh issue list --state all
-```
-
-```bash
-# Print the proof link
-echo "https://github.com/$(gh repo view --json nameWithOwner -q .nameWithOwner)/commit/$(gh pr view --json mergeCommit -q .mergeCommit.oid)"
-```
-
-```bash
-# Close today's Issue with the evidence
-gh issue close NUMBER --comment 'Proof: <commit link>
-Built: <your results>
-Learned: <three to five sentences>'
-```
-
-Put your real number in place of `NUMBER` and your link in place of the text in `< >`. If you leave the word `NUMBER`, GitHub answers `invalid issue format: "NUMBER"` and nothing is closed.
-
-**Check it worked:** the pull request shows **Merged**, the Issue shows **Closed**, and the proof link opens when you're signed out.
+### 6. Finish the day (15 min)
+1. Check you have: comments and tags on every Silver and Gold table, a reader group that can read Gold but not Silver, and the lineage graph from raw file to Gold.
+2. Write 3 to 5 sentences under **What I learned** below.
 
 ## Clean up and cost
 - Free Edition costs $0.

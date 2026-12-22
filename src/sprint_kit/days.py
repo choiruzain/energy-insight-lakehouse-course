@@ -9,7 +9,7 @@ from pathlib import Path
 
 OUTCOMES = [  # what learners can do by the end, and the days that teach it
     ("Run Spark on your own cloud VM (IaaS) and in Databricks (PaaS), and explain the difference", "Days 0, 1"),
-    ("Build a Databricks lakehouse that loads only new files", "Days 1-3"),
+    ("Build a Databricks lakehouse that loads only new files with Spark Structured Streaming", "Days 1-3"),
     ("Check data quality, so no row disappears without a reason", "Days 1, 3"),
     ("Design tables for analysis, speed up a query and build a dashboard", "Day 4"),
     ("Schedule a pipeline, get an alert when it fails and spot missing data", "Day 4"),
@@ -102,7 +102,7 @@ def render_curriculum(days: list[Day]) -> str:
             "",
             f"**Skills:** {', '.join(d.skills)}  ",
             f"**Bridge:** {d.bridge}  ",
-            f"**Proof:** {d.proof}",
+            f"**You'll have:** {d.proof}",
             "",
         ]
         if d.own_server:

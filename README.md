@@ -12,7 +12,7 @@ By the end of Day 7 you have:
 - Bronze, Silver and Gold tables for a year of 5-minute prices and demand across 5 regions, with quality rules and a table of rejected rows.
 - A dashboard, a Job with a missing-day check and a failure alert (scheduled daily but paused, so it runs when you choose), and Gold-only access for a reader group.
 - The pipeline written as code and deployed by GitHub Actions after the tests pass.
-- A public GitHub repository with proof for every day.
+- Your own copy of this repository with the code for every day. GitHub Actions tests it on every push, and from Day 6 deploys it on every push to `main`.
 
 **Time:** about 3 to 8 hours a day, plus 2 to 3 hours for the optional Day 0. **Cost:** $0, on free tiers. **You need:** a computer (Mac or Windows) and some Python or SQL. See [how the course is designed](docs/teaching-design.md).
 
@@ -22,7 +22,8 @@ Each finished day has a lab sheet with every step, screenshots, and a check that
 1. [Day 0](docs/labs/day-00.md) sets up a free Linux server, used as a backup and for the optional "On your own server" tasks. [Day 1](docs/labs/day-01.md) sets up Databricks, Git and GitHub, and starts the build.
 2. Then follow the days in order: [2](docs/labs/day-02.md), [3](docs/labs/day-03.md), [4](docs/labs/day-04.md), [5](docs/labs/day-05.md), [6](docs/labs/day-06.md), [7](docs/labs/day-07.md).
 3. Each sheet also comes as a PDF in [docs/labs/pdf](docs/labs/pdf). Notebooks and files to download are in [docs/labs/solutions](docs/labs/solutions), one folder per day.
-4. New to Git? The [Git guide](docs/labs/guide-git.md) walks through branches and pull requests.
+4. Want to write the code yourself? The [starter](starter) folder has the notebooks for Days 1 to 5 with the answers taken out, and the sheet is there when you get stuck.
+5. New to Git? The [Git guide](docs/labs/guide-git.md) shows how to save your work with commit and push.
 
 **Status:** Days 0 to 7 are complete. Days 8 to 14 are outlines, and the full sheets are added as each day is built. The [curriculum](docs/labs/curriculum.md) lists all 14 days.
 
@@ -31,6 +32,8 @@ Each finished day has a lab sheet with every step, screenshots, and a check that
 ![Price and demand in Victoria on 12 June 2025](docs/images/spike-2025-06-12.png)
 
 On 12 June 2025 the price reached $17,500 per MWh. Demand peaked higher the next day, but the price stayed at or below $1,006, so demand alone doesn't explain the spike. The regulator's report points to high demand, low wind and power station outages together.
+
+**Analysis:** [Why did Victoria's price hit $17,500?](analysis/vic-price-spike.md) uses a year of the course's own Silver table. Spikes are 0.12% of the time but 20% of the spot cost, and on 12 June prices rose across the whole market at once while demand was high but ordinary, pointing to the supply side.
 
 ## How it is checked
 - Every raw row ends up either in the clean table or in a rejected table with a reason. None may disappear.
@@ -51,6 +54,10 @@ make chart   # draw the chart above
 ## How it is organised
 | Folder | Purpose |
 |---|---|
+| `docs/labs/` | The lab sheets, PDFs, screenshots and solutions |
+| `starter/` | The notebooks for Days 1 to 5 with the answers taken out |
+| `notebooks/` | Your own notebooks, one per day |
+| `analysis/` | The $17,500 analysis, its queries and charts |
 | `src/energy_insight/` | Cleaning rules, written to run both locally and in Databricks |
 | `local/` | Runs the rules on this computer |
 | `scripts/` | Downloads the data |

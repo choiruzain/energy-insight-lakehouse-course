@@ -13,29 +13,16 @@ Finish anything left from Days 1–6, then update your README and architecture d
 
 ## Skills this proves
 - **Technical communication** — explaining a data platform to someone who has never seen it.
-- **Honest documentation** — showing what is built and what is only planned, with proof for each day.
+- **Honest documentation** — showing what is built and what is only planned, with evidence for each day.
 
 ## Builds on what you know
 No new tool today. If you've written a project report or a handover note, a README is the same thing for a repository: the page a newcomer reads first.
 
 ## Before you start
 - Days 1 to 6 done, or as far as you've got. Today is also catch-up time.
-- Create today's Issue (see below).
 - Cost today: **$0**.
 
 ## Steps
-
-**Create today's Issue first:**
-
-```bash
-# Open your work repository
-cd ~/Documents/energy-insight-lakehouse-work
-```
-
-```bash
-# Create the Day 7 Issue
-gh issue create --title "Day 7: Buffer and public polish" --body "README and diagram of what is built"
-```
 
 ### 1. Finish anything left from Days 1–6 (up to 3 hours)
 
@@ -47,13 +34,8 @@ cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
-# Every Day 1-6 Issue should say CLOSED
-gh issue list --state all
-```
-
-```bash
-# Every day should have a notes folder
-ls notes
+# Every day's code should be here
+ls notebooks
 ```
 
 ```bash
@@ -61,7 +43,7 @@ ls notes
 gh run list --branch main --limit 1
 ```
 
-**Check it worked:** six closed Issues (Days 1–6), folders `day-01` to `day-06` in `notes`, and `success` on the latest run. If something is missing, go back to that day's sheet, step **Fill proof link** or **Close the day**.
+**Check it worked:** `notebooks` has `day01_lakehouse.py`, `day02_autoloader.py`, `nem_quality.py`, `day03_quality.py`, `day04_gold.py`, `day04_check.py` and `day05_governance.py`, and the latest run says `success`. If something is missing, go back to that day's sheet, step **Save … to GitHub**.
 
 ### 2. Update the architecture diagram to what is built (45 min)
 
@@ -88,7 +70,7 @@ If you changed anything, replace the picture: take a screenshot of the diagram (
 
 ### 3. Update the README (45 min)
 
-**Why.** The README is your project's front page. A visitor should learn four things fast: what it is, what works, how you know it works, and how to run it. Each claim should point to proof, here your notes for each day.
+**Why.** The README is your project's front page. A visitor should learn four things fast: what it is, what works, how you know it works, and how to run it. Each claim should point to evidence: the code for each day, and a screenshot or two.
 
 **3a. Start from the example.** In the same **solutions/day-07** folder, download `README-example.md`. Replace your README with it:
 
@@ -108,13 +90,13 @@ Move-Item ~/Downloads/README-example.md README.md -Force
 1. The last line, `Built by YOUR NAME.`: put your name.
 2. **Status**: the date you finished Day 6.
 3. Any number that differs from your own notes, such as row counts or run times. Every number on your front page should match something you can show.
-4. The two screenshots under **What is built**, `notes/day-04/dashboard.png` and `notes/day-05/lineage.png`: change each path to the name of your own screenshot in that folder, or delete the line.
+4. The two screenshots under **What is built**, `docs/images/dashboard.png` and `docs/images/lineage.png`: save your own Day 4 dashboard and Day 5 lineage screenshots there with those names (black out your email first), or delete the line.
 
 The top of the page shows the status in one paragraph (1):
 
 ![The README on GitHub: 1 the Status line](img/day-07/01-readme-top.jpg)
 
-Further down, **What is built** has the diagram (1) and a table with one row per day (2), each linking to that day's notes:
+Further down, **What is built** has the diagram (1) and a table with one row per day (2). Ours links to notes; the example links to each day's code:
 
 ![What is built: 1 the as-built diagram, 2 one row per day with a link to the notes](img/day-07/02-what-is-built.jpg)
 
@@ -132,32 +114,19 @@ Windows (PowerShell):
 Select-String -Pattern "YOUR NAME" -Path README.md
 ```
 
-### 4. Commit, merge and check the page (20 min)
+### 4. Save and check the page (20 min)
 
 ```bash
-# Start from an up-to-date main (your changes come with you)
-git switch main
+# Stage the README, the diagram and the screenshots
+git add README.md docs/images
 ```
 
 ```bash
-# Bring down the latest work
-git pull --ff-only
-```
-
-```bash
-# One branch for today
-git switch -c day-07
-```
-
-```bash
-# Stage the README and the diagram
-git add README.md docs/images/architecture-built.png docs/images/architecture-built.html
-```
-
-```bash
-# Check the list: three files
+# Check the list
 git status --short
 ```
+
+You should see `README.md` and files under `docs/images/` only.
 
 ```bash
 # Save the change
@@ -165,53 +134,17 @@ git commit -m "Day 7: README and as-built architecture"
 ```
 
 ```bash
-# Publish the branch
-git push -u origin day-07
+# Send it to GitHub
+git push
 ```
 
-```bash
-# Open one pull request
-gh pr create --base main --fill
-```
+The push also starts the Day 6 deploy. You only changed the README and pictures, so the deploy should be green with nothing new created: check it with `gh run list --branch main --limit 1`.
 
-```bash
-# Wait for the checks
-gh pr checks --watch
-```
+**Check it worked:** open your repository on GitHub. If it's public, use a private window, signed out, to see it as a visitor does; if it's private, look at it signed in. Read the page from top to bottom as a stranger would. Every link opens, and the diagram and screenshots show.
 
-```bash
-# Merge the pull request
-gh pr merge --merge --delete-branch
-```
-
-The merge also starts the Day 6 deploy. You only changed the README, so the deploy should be green with nothing new created: check it with `gh run list --branch main --limit 1`.
-
-**Check it worked:** open your repository on GitHub, signed out (a private window). Read the page from top to bottom as a stranger would. Every link opens, and the diagram and screenshots show.
-
-### 5. Fill proof link, built and learned (10 min)
-
-Your proof is the front page of your repository.
-
-```bash
-# List your Issues and note today's number (the first column)
-gh issue list --state all
-```
-
-```bash
-# Print the link to your repository's front page
-gh repo view --json url -q .url
-```
-
-```bash
-# Close today's Issue with the evidence
-gh issue close NUMBER --comment 'Proof: <repository link>
-Built: <your results>
-Learned: <three to five sentences>'
-```
-
-Put your real number in place of `NUMBER` and your link in place of the text in `< >`. If you leave the word `NUMBER`, GitHub answers `invalid issue format: "NUMBER"` and nothing is closed.
-
-**Check it worked:** the Issue shows **Closed**, and the link opens when you're signed out.
+### 5. Finish the day (10 min)
+1. Check your front page once more as a stranger: what it is, what works, how you know, how to run it.
+2. Write 3 to 5 sentences under **What I learned** below.
 
 ### On your own server (optional, 30 min)
 

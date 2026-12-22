@@ -14,6 +14,7 @@ Load a year of AEMO files into a new Bronze Delta table. Prove a second run adds
 ## Skills this proves
 - **Production-style pipelines** — use Auto Loader to load only new files across all five regions.
 - **Batch and incremental ingestion** — compare two runs using a checkpoint.
+- **Structured Streaming** — run Auto Loader as a Spark stream that remembers where it stopped, and explain when to run it continuously instead.
 - **Delta Lake** — trace rows to files and query an earlier version.
 - **Testing** — check the saved Bronze schema locally with pytest.
 
@@ -184,6 +185,15 @@ You should see **60 525600** and five regions. Find VIC1. The file name tells yo
 
 ![Databricks shows 60 files, 525600 rows and one row for each of the five regions](img/day-02/02-write-the-auto-loader.png)
 
+> **This is streaming.** `readStream` and `writeStream` are Spark Structured Streaming. The checkpoint records which files are done, so each run only picks up new ones and resumes where the last one stopped. The trigger decides *when* it runs:
+>
+> | Trigger | What it does | When to use it |
+> |---|---|---|
+> | `availableNow=True` (today) | Processes everything new, then stops | Files arrive now and then, and a scheduled Job runs the stream |
+> | `processingTime="1 minute"` | Keeps running and checks for new files every minute | Data arrives all the time and must be ready within minutes |
+>
+> These files come as one file per region per month, so a stream that runs on a schedule and stops is the right choice, and it costs nothing while idle. Serverless compute, which Free Edition uses, also only allows triggers that stop on their own (`availableNow`, or the older `Once`): a time-based trigger stops with the error `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED`. For a stream that never stops, Databricks offers a Lakeflow pipeline in continuous mode.
+
 ### 3. Prove the second run added nothing (45 min)
 
 If Databricks restarted since Step 2, run 2a, 2b and the totals cell once to restore `before` before the second load. Skip the 2c load.
@@ -291,18 +301,6 @@ cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
-# Check the branch and look for unfinished changes
-git status -sb
-```
-
-You should see a clean `main` tracking `origin/main`. If you see other edits, finish those separately first.
-
-```bash
-# Start a branch for today
-git switch -c day-02
-```
-
-```bash
 # Copy the downloaded source without overwriting an existing copy
 cp -n ~/Downloads/day02_autoloader.py notebooks/
 ```
@@ -336,7 +334,7 @@ def test_bronze_schema():
 
 This checks a saved snapshot offline. Refresh the JSON from the notebook whenever you change the ingestion code. If the test fails, compare the first difference with step 2.
 
-**5c. Run the test locally.** If your work repo already has a Python environment with pytest, skip the next two commands.
+**5c. Run the test locally.** If your work repo already has a Python environment with the course's packages, skip the next two commands.
 
 ```bash
 # Create a local Python environment
@@ -344,8 +342,8 @@ python3 -m venv .venv
 ```
 
 ```bash
-# Install the test runner
-.venv/bin/python -m pip install pytest
+# Install the course's packages, including pytest and PySpark (the tests folder needs both)
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
 ```bash
@@ -355,7 +353,7 @@ python3 -m venv .venv
 
 You should see **1 passed**. Save a screenshot.
 
-**5d. Publish the three files.** Read the exported source first. Check for email addresses, workspace links, account IDs and keys. Keep private details out of Git. Follow the Git guide, one command at a time.
+**5d. Save the three files to GitHub.** Read the exported source first. Check for email addresses, workspace links, account IDs and keys. Keep private details out of Git. Follow the Git guide, one command at a time.
 
 ```bash
 # Stage only the notebook, schema and test
@@ -376,45 +374,19 @@ git commit -m "Day 2: Load new NEM files and check the Bronze schema"
 ```
 
 ```bash
-# Publish the branch
-git push -u origin day-02
+# Send it to GitHub
+git push
 ```
 
 **Check it worked:** run
 
 ```bash
-# Check the branch on GitHub matches your local branch
+# Check GitHub has everything
 git status -sb
 ```
 
-You should see `day-02...origin/day-02` with no commits ahead or behind. On GitHub, open a pull request from `day-02` into `main`. Review **Files changed** and wait for any checks to pass. Merge as in the Git guide. Keep the branch for now.
+You should see `main...origin/main` with nothing ahead or behind.
 
-![Pull request 2 marked Merged, from day-02 into main](img/day-02/05-commit-the-ingestion-code.png)
-
-### 6. Record the proof and explain the result (30 min)
-
-1. On GitHub, choose `main`, open **Commits** and select today's merged change. Copy the commit address.
-2. Open **Issues**. If Day 2 is missing, choose **New issue**. Use this title.
-
-```text
-Day 2: Bronze ingestion with Auto Loader
-```
-
-Paste this description. Keep ticks only for work you have finished, then choose **Create**.
-
-```markdown
-- [x] Download 12 months of data for all five regions
-- [x] Load 60 files into a Bronze Delta table with Auto Loader
-- [x] Check the second run adds no files or rows
-- [x] Show Delta history and read an older version
-- [x] Save the notebook and schema test to GitHub
-- [ ] Publish the notes
-```
-
-3. In the Day 2 Issue, draft a comment using the three headings in step 7. Paste the address under **Proof**.
-4. Under **Built**, name the table and give your actual file and row counts for each run. Under **Learned**, explain what the checkpoint remembered and how you proved the old version still existed. Keep this draft open.
-
-**Check it worked:** open the proof link in a private window. You should see today's change without signing in. Check the notebook, JSON and test are on `main`.
 
 ### On your own server (optional, 30 min)
 
@@ -467,43 +439,10 @@ spark.stop()
 
 You should see versions **1** and **0**, then counts **2** and **3** (expected). The extra row belongs to version 1. Each run creates a fresh demo in the VM's temporary folder.
 
-### 7. Close the day (1 hour)
-
-Return to your computer and the work repository. Bring in the merged change.
-
-```bash
-# Return to your local main branch
-git switch main
-```
-
-```bash
-# Bring down the reviewed work
-git pull --ff-only
-```
-
-```bash
-# Make a folder for your evidence
-mkdir -p notes/day-02
-```
-
-1. Cover private details with solid black boxes before saving screenshots here. Check every edge for names, email addresses, IP addresses, workspace links, IDs and tokens. Rotate any exposed token.
-2. Write `notes/day-02/notes.md`. Include the proof link, what surprised you and how you checked the final count. Use the Git guide to publish just this folder on a new `day-02-notes` branch and merge its pull request.
-
-> **Merge** the pull request. **Close** the Issue. On a pull request, **Close with comment** closes it without merging. If this happens, keep the branch, choose **Reopen pull request**, then merge. Only delete the branch after the merge.
-
-3. Open the notes on GitHub. Check you can read the second run totals and the two snapshot counts. Tick the completed tasks in the Day 2 Issue. Check your draft follows this format, then choose **Close with comment**.
-
-```
-Proof: <commit link>
-Built: <1-2 lines>
-Learned: <3-5 sentences in your own words>
-```
-
-To get the commit link: open your repository on GitHub, click **Commits** (above the file list), click the newest commit, and copy the address from the address bar.
-
-**Check it worked:** view the Issue again. You should see **Closed** or **Done**, the three answers and a working proof link.
-
-![Completed Day 2 Issue with six ticked tasks, proof link, results and closure record](img/day-02/06-fill-proof-link-built.png)
+### 6. Finish the day (15 min)
+1. Check you have the numbers: **60 525600** after the first run, the same after the second, and **525600 rows** after the clean-up.
+2. Check each screenshot you kept shows **no** email, workspace address, account ID or token.
+3. Write 3 to 5 sentences under **What I learned** below: what the checkpoint remembered, and how you proved the old version still existed.
 
 ## Clean up and cost
 - Keep the 60 files, schema, checkpoint and Bronze table together for Day 3. Check step 4 ended at 525600 rows. Starting with an empty checkpoint could load the files again.
@@ -513,6 +452,7 @@ To get the commit link: open your repository on GitHub, click **Commits** (above
 - Databricks [Free Edition limits](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations) and *Serverless compute limitations* (Streaming limitations).
 - [Auto Loader checkpoints and triggers](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production), [CSV schema inference](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema) and [file metadata](https://docs.databricks.com/aws/en/ingestion/file-metadata-column).
 - [Delta history and time travel](https://docs.databricks.com/aws/en/delta/history).
+- [Streaming on serverless compute](https://docs.databricks.com/aws/en/compute/serverless/streaming) and [trigger intervals](https://docs.databricks.com/aws/en/structured-streaming/triggers).
 
 ## What I learned
 *(Write this yourself at the end of the day: 3–5 sentences.)*
@@ -521,3 +461,7 @@ To get the commit link: open your repository on GitHub, click **Commits** (above
 **Why count rows as well as distinct files after the second run?**
 
 Loading every file twice would still give 60 distinct names. The row count would double to 1051200. With the same checkpoint and unchanged files, we expect 60 names and 525600 rows after both runs.
+
+**Your stream stops after each run. Is it still streaming?**
+
+Yes. It is a Structured Streaming query: `readStream` reads new files as they appear, and the checkpoint lets each run resume where the last one stopped. `availableNow` only controls when it runs. Running it all the time would add cost, and these files come one per region per month, so there is nothing to gain.

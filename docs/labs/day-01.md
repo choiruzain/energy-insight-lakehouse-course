@@ -33,12 +33,12 @@ New today: tables are registered in a **catalog**, so anyone with access finds t
 ## Steps
 
 ### 0. Set up GitHub and Git (first time only, 40 min)
-Every day ends by saving your work to **GitHub**, so each day has a link that shows what you built. Set this up once, now.
+You keep your code in your own copy of the course on **GitHub**. Set this up once, now.
 
 **0a. Make a GitHub account and a repository (10 min, in the browser)**
-1. Sign up at `https://github.com` (free). Your user name appears in every link to your work.
+1. Sign up at `https://github.com` (free).
 2. Your picture (top right) → **Settings** → **Emails** → tick **Keep my email addresses private**. Note the **noreply** address shown there: you use it in 0c.
-3. Make your own copy of the course: open `https://github.com/choiruzain/energy-insight-lakehouse-course` → green **Use this template** → **Create a new repository**. Name: `energy-insight-lakehouse-work`. Choose **Public**, so your links open for anyone. **Create repository**. You now have the lab sheets and a `notebooks/` folder, with a starter copy of the Day 1 notebook, in a repository that is yours.
+3. Make your own copy of the course: open `https://github.com/choiruzain/energy-insight-lakehouse-course` → green **Use this template** → **Create a new repository**. Name: `energy-insight-lakehouse-work`. Choose **Public** or **Private**: either works. **Create repository**. You now have your own copy, with the lab sheets, the `starter/` folder (blank notebooks, if you want to build each day from scratch) and a `notebooks/` folder for your own work.
 4. Never put passwords, keys, tokens or account IDs in this repository: everything in a public repository can be read by anyone, forever.
 
 **0b. Install Git (10 min)**
@@ -98,7 +98,7 @@ git config --global --list
 ```
 
 **0d. Sign in to GitHub from your computer (5 min)**
-Install GitHub's command line tool, `gh`, and sign in through the browser. Later days use it to open pull requests and close Issues.
+Install GitHub's command line tool, `gh`, and sign in through the browser. After this, `git push` can send your work to GitHub without asking for a password.
 
 **Windows** (PowerShell), then close and reopen PowerShell:
 
@@ -145,15 +145,6 @@ mkdir -p notebooks
 
 Windows (PowerShell): use `New-Item -ItemType Directory -Force notebooks` in place of the last line.
 
-**0f. Create today's Issue (2 min).** Each day has one GitHub Issue: a to-do card you close at the end with your proof link. Inside your repository folder:
-
-```bash
-# Create the Day 1 Issue
-gh issue create --title "Day 1: Databricks workspace and Unity Catalog basics" --body "Bronze, Silver and Gold tables, and the AER match (15)."
-```
-
-**Check it worked:** it prints a link ending in `/issues/` and a number. Note the number: you close this Issue in step 10. Every later day starts the same way, with that day's title.
-
 **Check it worked:** run
 
 ```bash
@@ -162,7 +153,7 @@ git status
 
 You should see **On branch main** and **nothing to commit**. Write down where this folder is: every day's work goes here.
 
-The full routine for saving each day's work (status, commit, push, pull request) is in the **Git guide**, *Save your work to GitHub, step by step*.
+New to Git? The **Git guide** explains `git add`, `git commit` and `git push`.
 
 ### 1. Sign up for Databricks Free Edition (20 min)
 1. Open `https://www.databricks.com/learn/free-edition` and choose **Sign up**.
@@ -605,7 +596,7 @@ PYSPARK_SUBMIT_ARGS="--driver-memory 512m pyspark-shell" ~/spark/bin/python loca
 
 Using the VM now and then also stops Oracle reclaiming it as idle.
 
-### 9. Save your notebook to GitHub (30 min)
+### 9. Save your notebook to your repository (30 min)
 1. Notebook menu → **File** → **Export** → **Source file**. Your browser saves a `.py` file in Downloads, named after your notebook. Not **HTML**: that one holds your outputs, not just your code.
 2. In the terminal, run these one at a time.
 
@@ -684,39 +675,10 @@ git status
 
 You should see **Your branch is up to date with 'origin/main'**.
 
-3. On GitHub, open your repository → click the **commits** link (the clock icon) → open your Day 1 commit → copy the address from the browser. That's your **proof link**. It looks like `https://github.com/YOUR-USERNAME/energy-insight-lakehouse-work/commit/` followed by a long code.
 
-**Check it worked:** the proof link opens in a private browser window, where you're not signed in.
-
-### 10. Close the day (1 hour)
-1. Put your screenshots in `notes/day-01/` in your repo. Before adding each one, check it shows **no** email, workspace address, account ID or token. Crop or blur if it does.
-2. Write `notes/day-01/notes.md`: what surprised you, what went wrong and how you fixed it.
-3. Save the notes to GitHub, one command at a time:
-
-```bash
-# Stage the notes and screenshots
-git add notes/day-01
-```
-
-```bash
-# Save them
-git commit -m "Day 1: notes"
-```
-
-```bash
-# Publish them
-git push
-```
-
-4. Close your Day 1 Issue with a comment in this form:
-
-```
-Proof: <commit link>
-Built: <1-2 lines>
-Learned: <3-5 sentences in your own words>
-```
-
-To get the commit link: open your repository on GitHub, click **Commits** (above the file list), click the newest commit, and copy the address from the address bar.
+### 10. Finish the day (15 min)
+1. Check each screenshot you kept shows **no** email, workspace address, account ID or token. Crop or black it out if it does.
+2. Write 3 to 5 sentences under **What I learned** below: what surprised you, what went wrong and how you fixed it.
 
 ## Clean up and cost
 - Nothing to delete: serverless compute stops by itself when idle.
