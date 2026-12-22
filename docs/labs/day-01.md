@@ -38,7 +38,7 @@ Every day ends by saving your work to **GitHub**, so each day has a link that sh
 **0a. Make a GitHub account and a repository (10 min, in the browser)**
 1. Sign up at `https://github.com` (free). Your user name appears in every link to your work.
 2. Your picture (top right) → **Settings** → **Emails** → tick **Keep my email addresses private**. Note the **noreply** address shown there: you use it in 0c.
-3. Make your own copy of the course: open `https://github.com/choiruzain/energy-insight-lakehouse-course` → green **Use this template** → **Create a new repository**. Name: `energy-insight-lakehouse-work`. Choose **Public**, so your links open for anyone. **Create repository**. You now have the lab sheets and an empty `notebooks/` folder, in a repository that is yours.
+3. Make your own copy of the course: open `https://github.com/choiruzain/energy-insight-lakehouse-course` → green **Use this template** → **Create a new repository**. Name: `energy-insight-lakehouse-work`. Choose **Public**, so your links open for anyone. **Create repository**. You now have the lab sheets and a `notebooks/` folder, with a starter copy of the Day 1 notebook, in a repository that is yours.
 4. Never put passwords, keys, tokens or account IDs in this repository: everything in a public repository can be read by anyone, forever.
 
 **0b. Install Git (10 min)**
@@ -98,8 +98,18 @@ git config --global --list
 ```
 
 **0d. Sign in to GitHub from your computer (5 min)**
-- **Windows:** nothing to do now. The first time you push, a browser window asks you to sign in.
-- **Mac:** install GitHub's command line tool and sign in through the browser:
+Install GitHub's command line tool, `gh`, and sign in through the browser. Later days use it to open pull requests and close Issues.
+
+**Windows** (PowerShell), then close and reopen PowerShell:
+
+```powershell
+# Install GitHub CLI
+winget install --id GitHub.cli -e
+```
+
+Then run `gh auth login` as in the Mac block below.
+
+**Mac:**
 
 ```bash
 # Install GitHub CLI (with Homebrew; without Homebrew, download it from https://cli.github.com)
@@ -132,6 +142,17 @@ cd energy-insight-lakehouse-work
 # Make sure the notebooks folder is there (no error if it already is)
 mkdir -p notebooks
 ```
+
+Windows (PowerShell): use `New-Item -ItemType Directory -Force notebooks` in place of the last line.
+
+**0f. Create today's Issue (2 min).** Each day has one GitHub Issue: a to-do card you close at the end with your proof link. Inside your repository folder:
+
+```bash
+# Create the Day 1 Issue
+gh issue create --title "Day 1: Databricks workspace and Unity Catalog basics" --body "Bronze, Silver and Gold tables, and the AER match (15)."
+```
+
+**Check it worked:** it prints a link ending in `/issues/` and a number. Note the number: you close this Issue in step 10. Every later day starts the same way, with that day's title.
 
 **Check it worked:** run
 
@@ -606,12 +627,16 @@ You should see a path ending in `energy-insight-lakehouse-work`.
 ls -t ~/Downloads/*.py | head -3
 ```
 
+Windows (PowerShell): `Get-ChildItem ~/Downloads/*.py | Sort-Object LastWriteTime -Descending | Select-Object -First 3`
+
 **Check it worked:** the top line is your notebook, e.g. `day01_lakehouse.py`. If it has another name, use that name in the next command.
 
 ```bash
-# Move it into notebooks/, with the course's name for it
+# Move it into notebooks/, with the course's name for it (it replaces the starter copy)
 mv ~/Downloads/day01_lakehouse.py notebooks/day01_lakehouse.py
 ```
+
+Windows (PowerShell): `Move-Item ~/Downloads/day01_lakehouse.py notebooks/day01_lakehouse.py -Force`
 
 **Check it worked:** run
 
@@ -629,6 +654,8 @@ grep -n -i -E "token|password|dapi" notebooks/*.py
 grep -n -i -E "databricks.com|@[a-z0-9.-]+[.]com" notebooks/*.py
 ```
 
+Windows (PowerShell): use `Select-String` in place of `grep`, for example `Select-String -Pattern "token|password|dapi" -Path notebooks/*.py`, and the same for the second pattern.
+
 **Check it worked:** both print **nothing**. If a line appears, delete that text from the file, then run both again.
 
 ```bash
@@ -636,7 +663,7 @@ grep -n -i -E "databricks.com|@[a-z0-9.-]+[.]com" notebooks/*.py
 git status -s
 ```
 
-**Check it worked:** one line, `?? notebooks/day01_lakehouse.py`.
+**Check it worked:** one line about `notebooks/day01_lakehouse.py`. It starts with `M` (changed) if your copy replaced the one that came with the course template, or `??` (new) if there was none.
 
 ```bash
 # Stage the file
@@ -664,7 +691,24 @@ You should see **Your branch is up to date with 'origin/main'**.
 ### 10. Close the day (1 hour)
 1. Put your screenshots in `notes/day-01/` in your repo. Before adding each one, check it shows **no** email, workspace address, account ID or token. Crop or blur if it does.
 2. Write `notes/day-01/notes.md`: what surprised you, what went wrong and how you fixed it.
-3. In your Day 1 Issue: tick every task, then close it with a comment in this form:
+3. Save the notes to GitHub, one command at a time:
+
+```bash
+# Stage the notes and screenshots
+git add notes/day-01
+```
+
+```bash
+# Save them
+git commit -m "Day 1: notes"
+```
+
+```bash
+# Publish them
+git push
+```
+
+4. Close your Day 1 Issue with a comment in this form:
 
 ```
 Proof: <commit link>
@@ -673,8 +717,6 @@ Learned: <3-5 sentences in your own words>
 ```
 
 To get the commit link: open your repository on GitHub, click **Commits** (above the file list), click the newest commit, and copy the address from the address bar.
-
-Closing the Issue updates your portfolio page automatically.
 
 ## Clean up and cost
 - Nothing to delete: serverless compute stops by itself when idle.

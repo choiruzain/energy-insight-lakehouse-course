@@ -23,7 +23,7 @@ If you've run code on a schedule with serverless functions (AWS Lambda, Azure Fu
 
 ## Before you start
 - Day 3 finished: `nem_quality` ran on the real data, and `price_spikes` has 154 rows.
-- Create today's Issue in your work repository (see Step 6 for the text).
+- Create today's Issue, inside your work repository folder: `gh issue create --title "Day 4: Gold model, dashboard and scheduled job" --body "What I build today"`.
 - Cost today: **$0** on Free Edition. Keep the schedule **Paused**.
 
 ## Steps
@@ -319,7 +319,7 @@ Use one branch and one pull request for the code and the notes. You type every G
 
 ```bash
 # Open your work repository
-cd ~/Downloads/12-Projects/energy-insight-lakehouse-work
+cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
