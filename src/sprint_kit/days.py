@@ -7,6 +7,22 @@ from datetime import date
 from pathlib import Path
 
 
+OUTCOMES = [  # what learners can do by the end, and the days that teach it
+    ("Run Spark on your own cloud VM (IaaS) and in Databricks (PaaS), and explain the difference", "Days 0, 1"),
+    ("Build a Databricks lakehouse that loads only new files", "Days 1-3"),
+    ("Check data quality, so no row disappears without a reason", "Days 1, 3"),
+    ("Design tables for analysis, speed up a query and build a dashboard", "Day 4"),
+    ("Schedule a pipeline, get an alert when it fails and spot missing data", "Day 4"),
+    ("Control who can see data, and trace where it came from", "Day 5"),
+    ("Test and deploy a pipeline automatically", "Day 6"),
+    ("Prepare documents for AI, and search them by meaning", "Days 8, 9"),
+    ("Build an AI assistant that uses tables and documents, and shows its sources", "Day 10"),
+    ("Create and delete an Azure data platform with Terraform, and watch the cost", "Days 11, 12"),
+    ("Train a small machine learning model, and compare it fairly with a simple guess", "Day 13"),
+    ("Explain your work clearly to other people", "Days 7, 13, 14"),
+]
+
+
 @dataclass
 class Day:
     n: int
@@ -70,9 +86,17 @@ def render_curriculum(days: list[Day]) -> str:
         "",
         "Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not edit by hand.",
         "",
+        "## What you'll be able to do",
+        "",
+        "By the end of the course:",
+        "",
+        "| You can | Taught on |",
+        "|---|---|",
+        *[f"| {what} | {when} |" for what, when in OUTCOMES],
+        "",
     ]
     for d in days:
-        star = " · LinkedIn milestone" if d.milestone else ""
+        star = ""  # milestones are for the author's own tracker, not shown to students
         lines += [
             f"## Day {d.n} · {short_date(d.date)} · {d.title}{star}",
             "",

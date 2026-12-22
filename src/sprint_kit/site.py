@@ -26,7 +26,7 @@ def _done_days(days, progress):
 
 def _card(day: Day, p: DayProgress, labs_dir: Path) -> str:
     e = html.escape
-    star = '<span class="star">LinkedIn milestone</span>' if day.milestone else ""
+    star = '<span class="star">Milestone</span>' if day.milestone else ""
     links = [f'<a href="{e(p.proof, quote=True)}">Proof</a>']
     if (Path(labs_dir) / f"day-{day.n:02d}.md").exists():
         links.append(f'<a href="day-{day.n:02d}.html">Tutorial</a>')

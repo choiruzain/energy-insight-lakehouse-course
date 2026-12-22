@@ -74,7 +74,8 @@
       "Data modelling",
       "Advanced SQL",
       "Databricks SQL",
-      "Jobs"
+      "Jobs",
+      "Monitoring"
     ],
     "bridge": "If you've run code on a schedule with serverless functions (AWS Lambda, Azure Functions): a Databricks Job runs the whole pipeline on a schedule.",
     "tasks": [
@@ -82,10 +83,10 @@
       "Apply liquid clustering or OPTIMIZE and compare a query before and after",
       "Build a Databricks SQL dashboard with three charts",
       "Schedule the pipeline as a Job (paused outside demo windows)",
-      "Draft LinkedIn milestone post 1",
+      "Monitor the Job: send an alert when it fails, and check that no day of data is missing",
       "Fill proof link, built and learned"
     ],
-    "proof": "Dashboard screenshot and LinkedIn post 1",
+    "proof": "Dashboard screenshot",
     "milestone": true,
     "own_server": "Schedule the same pipeline script on the VM with cron, and compare it with the Databricks Job: what does the managed scheduler do for you (retries, history, alerts)?"
   },
@@ -144,10 +145,9 @@
       "Finish any unticked task from days 1-6",
       "Update README: status, how to run on Databricks, screenshots",
       "Update the architecture diagram to what is actually built",
-      "Draft LinkedIn milestone post 2",
       "Fill proof link, built and learned"
     ],
-    "proof": "README on GitHub and LinkedIn post 2",
+    "proof": "README on GitHub",
     "milestone": true
   },
   {
@@ -209,10 +209,9 @@
       "Build the assistant loop with tool calling; every answer cites its sources",
       "Answer the demo question about 12 June 2025",
       "Run a 10-question set and log the results in MLflow",
-      "Draft LinkedIn milestone post 3",
       "Fill proof link, built and learned"
     ],
-    "proof": "Demo answer with citations and LinkedIn post 3",
+    "proof": "Demo answer with citations",
     "milestone": true
   },
   {
@@ -261,18 +260,21 @@
   {
     "n": 13,
     "date": "2026-12-28",
-    "title": "Buffer, README and demo video",
+    "title": "Machine learning, README and demo video",
     "skills": [
+      "Machine learning",
+      "MLflow",
       "Technical communication"
     ],
-    "bridge": "No new topic: finish anything left from days 8-12.",
+    "bridge": "If you've used Python to fit a trend line: a model does the same job, and MLflow keeps a record of each try. Use any time left to finish days 8-12.",
     "tasks": [
       "Finish any unticked task from days 8-12",
+      "Predict the next day's peak demand from the Gold table, compare it with a simple guess, and log both in MLflow",
       "Final README with architecture, setup and costs",
       "Record a 3-minute demo video",
       "Fill proof link, built and learned"
     ],
-    "proof": "Demo video link",
+    "proof": "MLflow comparison screenshot and demo video link",
     "milestone": false
   },
   {
@@ -284,13 +286,11 @@
     ],
     "bridge": "No new topic: write up what you built.",
     "tasks": [
-      "Finish the /lakehouse page and push the personal site",
-      "Move Databricks and Azure from Currently learning to Projects on the CV",
+      "Publish a project page for your lakehouse with GitHub Pages",
       "Write one short story per day: the problem, what you did, the result",
-      "Draft LinkedIn milestone post 4",
       "Fill proof link, built and learned"
     ],
-    "proof": "Live /lakehouse page and LinkedIn post 4",
+    "proof": "Live project page",
     "milestone": true
   }
 ]

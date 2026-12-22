@@ -79,7 +79,7 @@ function canFinish(d) { const p = state[d.n]; return d.tasks.every((_, i) => p.t
 function card(d) {
   const p = state[d.n], isToday = d.date === today();
   return `<details id="day-${d.n}" class="${p.status}${isToday ? " today" : ""}" ${isToday ? "open" : ""}>
-  <summary><span class="n">${d.n}</span><span class="t"><b>${esc(d.title)}${d.milestone ? '<span class="ms">LinkedIn post</span>' : ""}</b><span>${nice(d.date)} · ${esc(d.proof)}</span></span><span class="pill" data-pill>${p.status === "done" ? "Done " + nice(p.done_on) : p.status === "in_progress" ? "In progress" : "Not started"}</span></summary>
+  <summary><span class="n">${d.n}</span><span class="t"><b>${esc(d.title)}${d.milestone ? '<span class="ms">Milestone</span>' : ""}</b><span>${nice(d.date)} · ${esc(d.proof)}</span></span><span class="pill" data-pill>${p.status === "done" ? "Done " + nice(p.done_on) : p.status === "in_progress" ? "In progress" : "Not started"}</span></summary>
   <div class="body">
     <div><div class="chips">${d.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div>
       <p class="bridge">${md(d.bridge)}</p>
