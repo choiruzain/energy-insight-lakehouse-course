@@ -446,7 +446,7 @@ If you saved the earlier screenshots, use the completed graph and **Tables** pan
 
 ```bash
 # Open your work repository.
-cd ~/Downloads/12-Projects/energy-insight-lakehouse-work
+cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
@@ -476,7 +476,7 @@ Learned: <three to five sentences in your own words>
 
 ```bash
 # Stage both sources and the notes.
-git add notebooks/{nem_quality,day03_quality}.py notes/day-03
+git add notebooks/nem_quality.py notebooks/day03_quality.py notes/day-03
 ```
 
 ```bash

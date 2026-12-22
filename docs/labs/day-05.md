@@ -21,7 +21,7 @@ If you've used cloud identity and access (IAM roles, user pools): Unity Catalog 
 
 ## Before you start
 - Day 4 finished: `gold_monthly_nem` exists and `nem_quality` has run.
-- Create today's Issue in your work repository.
+- Create today's Issue, inside your work repository folder: `gh issue create --title "Day 5: Governance in Unity Catalog" --body "What I build today"`.
 - Cost today: **$0**.
 
 **Governance is three questions.** What is this data? (comments and tags) Who may use it? (grants) Where did it come from? (lineage) Today answers each one in order.
@@ -210,7 +210,7 @@ You can see the same in the Catalog: open `gold_daily_nem` → **Permissions**.
 
 ```bash
 # Open your work repository
-cd ~/Downloads/12-Projects/energy-insight-lakehouse-work
+cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash

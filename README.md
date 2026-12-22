@@ -2,7 +2,17 @@
 
 Explains electricity price spikes in Victoria, Australia, using public market data and the regulator's reports.
 
-**Status:** in progress. The local PySpark and Delta Lake pipeline works. Databricks, the document assistant and Azure come next.
+## Start the course here
+A 14-day build in Databricks Free Edition, at no cost. Each finished day has a lab sheet with every step, screenshots, and a check that it worked.
+
+1. [Day 0](docs/labs/day-00.md) sets up a free Linux server, used as a backup and for the optional "On your own server" tasks. [Day 1](docs/labs/day-01.md) sets up Databricks, Git and GitHub, and starts the build.
+2. Then follow the days in order: [2](docs/labs/day-02.md), [3](docs/labs/day-03.md), [4](docs/labs/day-04.md), [5](docs/labs/day-05.md), [6](docs/labs/day-06.md), [7](docs/labs/day-07.md).
+3. Each sheet also comes as a PDF in [docs/labs/pdf](docs/labs/pdf). Notebooks and files to download are in [docs/labs/solutions](docs/labs/solutions), one folder per day.
+4. New to Git? The [Git guide](docs/labs/guide-git.md) walks through branches and pull requests.
+
+**Status:** Days 0 to 7 are complete. Days 8 to 14 are outlines, and the full sheets are added as each day is built. The [curriculum](docs/labs/curriculum.md) lists all 14 days.
+
+## The project
 
 ![Price and demand in Victoria on 12 June 2025](docs/images/spike-2025-06-12.png)
 
@@ -11,7 +21,7 @@ On 12 June 2025 the price reached $17,500 per MWh. Demand peaked higher the next
 ## How it is checked
 - Every raw row ends up either in the clean table or in a rejected table with a reason. None may disappear.
 - The pipeline counts half-hours above $5,000 in Victoria for April to June 2025 and compares the result with the Australian Energy Regulator's report. Both give 15.
-- 13 tests cover broken dates, missing values, duplicates, negative prices and midnight. They run on every push.
+- Tests cover broken dates, missing values, duplicates, negative prices and midnight. They run on every push.
 
 ## Run it
 You need Python 3.12 and Java 17 or newer (on a Mac: `brew install python@3.12 openjdk@21`).

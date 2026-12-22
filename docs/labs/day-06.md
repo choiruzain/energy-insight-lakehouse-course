@@ -23,7 +23,7 @@ If you've used configuration as code (CloudFormation, Terraform) and Git: an Ass
 ## Before you start
 - Day 5 finished, and `nem_quality` and `nem_daily` both run.
 - Your work repository has `notebooks/nem_quality.py` (Day 3) and `notebooks/day04_check.py` (Day 4).
-- Create today's Issue in your work repository.
+- Create today's Issue, inside your work repository folder: `gh issue create --title "Day 6: Asset Bundle and CI/CD" --body "What I build today"`.
 - Cost today: **$0**.
 
 **Today in one picture.** Your laptop → `git push` → pull request → **test** job → merge → **deploy** job → Databricks. You do the first deploy by hand from your laptop (steps 1–3). Then GitHub learns to do it (steps 4–6).
@@ -221,7 +221,7 @@ The CLI keeps temporary files in `.databricks/`. They belong to your laptop, not
 
 ```bash
 # Open your work repository
-cd ~/Downloads/12-Projects/energy-insight-lakehouse-work
+cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
@@ -388,7 +388,7 @@ Your repository already has `.github/workflows/tests.yml`, which runs the tests 
 
 ```bash
 # Open your work repository
-cd ~/Downloads/12-Projects/energy-insight-lakehouse-work
+cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash

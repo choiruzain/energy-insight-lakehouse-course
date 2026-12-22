@@ -24,7 +24,7 @@ Save the work in your project folder as a **commit**, send it to your repository
 ## Before you start
 - **Git** on your computer: step 0 shows how to check, install and set it up.
 - A **GitHub account** and a repository for this project (Day 1, "Before you start", shows how to make one).
-- Your project folder, already linked to that repository. This guide uses `~/Downloads/12-Projects/2026-12_energy-insight-lakehouse`: use your own folder's path wherever you see it.
+- Your project folder, already linked to that repository. This guide uses `~/Documents/energy-insight-lakehouse-work`, the folder from Day 1: use your own folder's path wherever you see it.
 - Cost: **$0**.
 
 ## Steps
@@ -114,7 +114,7 @@ You should see **Logged in to github.com**.
 
 ```bash
 # Go into the project folder (change the path to yours)
-cd ~/Downloads/12-Projects/2026-12_energy-insight-lakehouse
+cd ~/Documents/energy-insight-lakehouse-work
 
 # Print the folder you are in, to be sure
 pwd
