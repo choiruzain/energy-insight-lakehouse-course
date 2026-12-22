@@ -43,6 +43,12 @@ Every day ends by saving your work to **GitHub**, so each day has a link that sh
 
 **0b. Install Git (10 min)**
 
+**Mac, first:** the commands in these sheets have a `#` line above them that explains what they do. Mac's Terminal treats a pasted `#` line as a command and answers `command not found`. Run this once so it skips them:
+
+```bash
+echo 'setopt interactive_comments' >> ~/.zshrc && source ~/.zshrc
+```
+
 ```bash
 # Check whether Git is installed: a version number means yes, skip to 0c
 git --version

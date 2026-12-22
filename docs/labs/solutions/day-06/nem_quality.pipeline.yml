@@ -1,0 +1,15 @@
+# The Day 3 pipeline: Bronze -> checked -> Silver and rejected -> Gold daily.
+resources:
+  pipelines:
+    nem_quality:
+      name: nem_quality
+      catalog: workspace
+      schema: grid
+      serverless: true
+      photon: true
+      channel: CURRENT
+      configuration:
+        nem.source_table: workspace.grid.bronze_nem
+      libraries:
+        - file:
+            path: ../notebooks/nem_quality.py
