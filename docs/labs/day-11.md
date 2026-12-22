@@ -24,31 +24,31 @@ If you've written infrastructure as code (Terraform, Pulumi, CloudFormation) or 
 
 ### 1. Check the vCPU quota for Azure Databricks
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-11/01-check-the-vcpu-quota.png`
 
 ### 2. Write Terraform for resource group, ADLS Gen2, Key Vault, Data Factory and Azure Databricks
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-11/02-write-terraform-for-resource.png`
 
 ### 3. Run `terraform plan` and `terraform apply`
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-11/03-run-terraform-plan-and.png`
 
 ### 4. Store secrets in Key Vault, not in code
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-11/04-store-secrets-in-key.png`
 
 ### 5. Fill proof link, built and learned
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-11/05-fill-proof-link-built.png`
 

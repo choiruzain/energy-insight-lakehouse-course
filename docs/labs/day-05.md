@@ -23,31 +23,31 @@ If you've used cloud identity and access (IAM roles, user pools): Unity Catalog 
 
 ### 1. Add table and column comments to Silver and Gold
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-05/01-add-table-and-column.png`
 
 ### 2. Tag columns (for example `source=AEMO`, `pii=false`)
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-05/02-tag-columns-for-example.png`
 
 ### 3. Create a reader group and grant it SELECT on Gold only
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-05/03-create-a-reader-group.png`
 
 ### 4. Show the lineage graph from raw file to Gold table
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-05/04-show-the-lineage-graph.png`
 
 ### 5. Fill proof link, built and learned
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-05/05-fill-proof-link-built.png`
 

@@ -243,7 +243,14 @@ Everything else in this sheet is the same.
 
 `~` is short for your home folder: on a Mac, `~/Downloads` means `/Users/yourname/Downloads`. Wherever you put the key, use that same path in every `ssh -i …` command, and give the key a clear name such as `oracle-spark.key` so you know which server it opens.
 
-To see where it is now, run `ls -t ~/Downloads/ssh-key-*` (newest first). In Finder, press **Cmd + Shift + .** to show hidden folders such as `.ssh`.
+To see where it is now, run this (newest first):
+
+```bash
+# List the downloaded keys, newest first
+ls -t ~/Downloads/ssh-key-*
+```
+
+In Finder, press **Cmd + Shift + .** to show hidden folders such as `.ssh`.
 
 **Then find your VM's address.** In Oracle: **Compute** → **Instances** → **spark-vm** → **Details** tab. Check the status says **Running**, then under **Instance access** click **Copy** next to **Public IP address**. That number (four numbers with dots, such as `203.0.113.25`) is what you type in place of `YOUR_PUBLIC_IP` below.
 
@@ -290,7 +297,12 @@ Type `yes` the first time. Your prompt changes to `ubuntu@spark-vm`: you are now
 - **New release '26.04.1 LTS' available:** don't run `do-release-upgrade`. Stay on 24.04, which this sheet is tested on.
 - **use "sudo <command>":** `ubuntu` is an ordinary user; `sudo` in front of a command runs it as administrator, for example to install software.
 
-To leave the VM and go back to your Mac, type `exit`.
+To leave the VM and go back to your Mac:
+
+```bash
+# Close the connection to the VM
+exit
+```
 
 **If it fails:**
 - `Permission denied (publickey)`: the wrong key file or the wrong user name. **The most common slip is leaving out `ubuntu@`**: `ssh -i oracle-spark.key 203.0.113.25` logs in as your *Mac's* user name, which doesn't exist on the VM. Always write `ubuntu@` before the IP.
@@ -430,7 +442,41 @@ tail -f /var/log/course-setup.log
 cat ~/SETUP_DONE
 ```
 
-**Check it worked:** `SETUP_DONE` lists **pyspark 4.3.0** and **delta_spark 4.5.0**. Then run `~/spark/bin/python ~/hello_spark.py`: digits 0 to 9, each **100000**, then **4/4 Done**. If `SETUP_DONE` doesn't exist after 20 minutes, read the end of the log (`tail -30 /var/log/course-setup.log`) to see which line failed.
+**Check it worked:** `SETUP_DONE` lists **pyspark 4.3.0** and **delta_spark 4.5.0**. Then test Spark:
+
+```bash
+# Run the test program the script saved
+~/spark/bin/python ~/hello_spark.py
+```
+
+You should see digits 0 to 9, each **100000**, then **4/4 Done**.
+
+If `SETUP_DONE` doesn't exist after 20 minutes, read the end of the log to see which line failed:
+
+```bash
+# Show the last 30 lines of the setup log
+tail -30 /var/log/course-setup.log
+```
+
+**If there is no log at all** (`/var/log/course-setup.log: No such file or directory`), the script never ran: it wasn't pasted, or the paste didn't take. You don't need a new VM. Run it by hand (about 10 minutes, it prints nothing):
+
+```bash
+# Get the course code, if it isn't on the VM yet
+git clone https://github.com/choiruzain/energy-insight-lakehouse-course.git
+```
+
+```bash
+# Run the setup script as administrator
+sudo bash ~/energy-insight-lakehouse-course/scripts/oci/cloud-init.sh
+```
+
+**Check it worked:** run
+
+```bash
+cat ~/SETUP_DONE
+```
+
+You should see **pyspark 4.3.0** and **delta_spark 4.5.0**.
 
 **What you just did:** you wrote down the setup once, as a script, and let the cloud run it. That's *infrastructure as code* in a small form. Day 11 does the same for a whole Azure platform with Terraform.
 

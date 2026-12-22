@@ -24,31 +24,31 @@ If you've called a REST API: Azure AI Search is a REST service you send document
 
 ### 1. Create an Azure AI Search service (free tier)
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-09/01-create-an-azure-ai.png`
 
 ### 2. Create an index with text, vector and source fields
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-09/02-create-an-index-with.png`
 
 ### 3. Load the chunks and vectors
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-09/03-load-the-chunks-and.png`
 
 ### 4. Compare keyword, vector and hybrid search on five questions
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-09/04-compare-keyword-vector-and.png`
 
 ### 5. Fill proof link, built and learned
 
-*Steps to be written as you work through it: each command in its own block with a `#` line above it, then a **Check it worked** line.*
+*Steps to be written as you work through it: each command in its own block with a `#` line above it, then **Check it worked**: the check command in its own block, then what you should see.*
 
 > Screenshot: `img/day-09/05-fill-proof-link-built.png`
 

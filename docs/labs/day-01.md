@@ -38,7 +38,7 @@ Every day ends by saving your work to **GitHub**, so each day has a link that sh
 **0a. Make a GitHub account and a repository (10 min, in the browser)**
 1. Sign up at `https://github.com` (free). Your user name appears in every link to your work.
 2. Your picture (top right) → **Settings** → **Emails** → tick **Keep my email addresses private**. Note the **noreply** address shown there: you use it in 0c.
-3. Top right **+** → **New repository**. Name: `energy-insight-lakehouse`. Choose **Public**, so your links open for anyone. Tick **Add a README file**. **Create repository**.
+3. Make your own copy of the course: open `https://github.com/choiruzain/energy-insight-lakehouse-course` → green **Use this template** → **Create a new repository**. Name: `energy-insight-lakehouse-work`. Choose **Public**, so your links open for anyone. **Create repository**. You now have the lab sheets and an empty `notebooks/` folder, in a repository that is yours.
 4. Never put passwords, keys, tokens or account IDs in this repository: everything in a public repository can be read by anyone, forever.
 
 **0b. Install Git (10 min)**
@@ -48,11 +48,32 @@ Every day ends by saving your work to **GitHub**, so each day has a link that sh
 git --version
 ```
 
-- **Mac:** run `xcode-select --install`, then click **Install** in the window that opens (5–15 min).
-- **Windows:** download Git from `https://git-scm.com/downloads`, run the installer and keep every suggested setting. Then close and reopen PowerShell.
-- **Linux (Ubuntu):** `sudo apt update && sudo apt install -y git`
+**Mac:** run this, then click **Install** in the window that opens (5–15 min).
 
-**Check it worked:** `git --version` prints a version number.
+```bash
+# Install Apple's command line tools, which include Git
+xcode-select --install
+```
+
+**Windows:** download Git from `https://git-scm.com/downloads`, run the installer and keep every suggested setting. Then close and reopen PowerShell.
+
+**Linux (Ubuntu):**
+
+```bash
+# Refresh the list of available software
+sudo apt update
+
+# Install Git
+sudo apt install -y git
+```
+
+**Check it worked:** run
+
+```bash
+git --version
+```
+
+You should see a version number, such as `git version 2.50.1`.
 
 **0c. Tell Git who you are (5 min)**
 
@@ -82,7 +103,13 @@ brew install gh
 gh auth login
 ```
 
-**Check it worked:** `gh auth status` says **Logged in to github.com**.
+**Check it worked:** run
+
+```bash
+gh auth status
+```
+
+You should see **Logged in to github.com**.
 
 **0e. Copy your repository to your computer (5 min)**
 
@@ -90,15 +117,23 @@ gh auth login
 # Go to the folder where you keep projects (here: Documents)
 cd ~/Documents
 
-# Download your repository into a new folder with the same name (use your own user name)
-git clone https://github.com/YOUR-USERNAME/energy-insight-lakehouse.git
+# Download your repository (put your own user name in the address)
+git clone https://github.com/YOUR-USERNAME/energy-insight-lakehouse-work.git
 
-# Go into it, and make the folder for your daily notebooks
-cd energy-insight-lakehouse
-mkdir notebooks
+# Go into it
+cd energy-insight-lakehouse-work
+
+# Make sure the notebooks folder is there (no error if it already is)
+mkdir -p notebooks
 ```
 
-**Check it worked:** `git status` says **On branch main** and **nothing to commit**. Write down where this folder is: every day's work goes here.
+**Check it worked:** run
+
+```bash
+git status
+```
+
+You should see **On branch main** and **nothing to commit**. Write down where this folder is: every day's work goes here.
 
 The full routine for saving each day's work (status, commit, push, pull request) is in the **Git guide**, *Save your work to GitHub, step by step*.
 
@@ -166,7 +201,13 @@ CREATE VOLUME IF NOT EXISTS workspace.grid.raw
 
 The volume's **path** is `/Volumes/workspace/grid/raw`: `/Volumes/<catalog>/<schema>/<volume>/`. Spark code finds files in a volume by this path. It's empty for now; the AEMO files go in at step 4.
 
-**Check it worked:** `SHOW VOLUMES IN workspace.grid;` returns one row, `raw`.
+**Check it worked:** in a new `%sql` cell, run
+
+```sql
+SHOW VOLUMES IN workspace.grid;
+```
+
+You should see one row, `raw`.
 
 ### 3. Test what your workspace can reach (20 min)
 Free Edition limits which websites your code can reach. This test decides how data gets in, today and for the rest of the course.
@@ -265,7 +306,14 @@ A volume behaves like a folder, so ordinary Python `open()` can write to it.
    - `https://www.aemo.com.au/aemo/data/nem/priceanddemand/PRICE_AND_DEMAND_202506_VIC1.csv`
 2. In Databricks: **Catalog** → `workspace` → `grid` → **Volumes** → `raw` → **Upload to this volume**. Drag the three files in from Downloads and click **Upload**. If it says **Conflicts detected**, the files are already there (you did 4A): click **Cancel**.
 
-**Check it worked (both routes):** in a new cell (`day01_lakehouse` notebook), `display(dbutils.fs.ls("/Volumes/workspace/grid/raw/"))` lists three files of about 400 KB each.
+**Check it worked (both routes):** in a new cell of the `day01_lakehouse` notebook, run
+
+```python
+# List the files in the volume
+display(dbutils.fs.ls("/Volumes/workspace/grid/raw/"))
+```
+
+You should see three files of about 400 KB each.
 
 ![Notebook cell running display(dbutils.fs.ls("/Volumes/workspace/grid/raw/")) and returning three rows: PRICE_AND_DEMAND_202504_VIC1.csv (397820 bytes), 202505 (410287 bytes) and 202506 (400176 bytes)](img/day-01/04b-volume-ls.png)
 
@@ -494,13 +542,17 @@ Today Databricks ran Spark for you: it chose the machines, installed Spark and D
 
 1. Connect to the VM (Day 0, step 5), then on the VM:
 
+If you built the VM with the setup script (Day 0, step 8), Git and the course code are already there: start at `cd`.
+
 ```bash
-# Install Git on the VM
+# Install Git on the VM (the setup script already did this)
 sudo apt install -y git
 
-# Download the course code (it holds the same cleaning rules as your notebook)
+# Download the course code (the setup script already did this; it holds the same cleaning rules as your notebook)
 git clone https://github.com/choiruzain/energy-insight-lakehouse-course.git
-cd energy-insight-lakehouse-course
+
+# Go into the course folder
+cd ~/energy-insight-lakehouse-course
 
 # Download the same three months of AEMO data for Victoria
 ~/spark/bin/python scripts/download_data.py
@@ -509,7 +561,11 @@ cd energy-insight-lakehouse-course
 PYSPARK_SUBMIT_ARGS="--driver-memory 512m pyspark-shell" ~/spark/bin/python local/run_pipeline.py
 ```
 
-**Check it worked:** the last lines show the row counts (Bronze = Silver + rejected) and **"ours 15, AER 15"**, the same answer as your Databricks notebook. On the 1 GB Micro this takes several minutes.
+**Check it worked:** the last lines show the row counts (Bronze = Silver + rejected), the five most expensive days, and **"ours 15, AER 15"** then **MATCH**: the same answer as your Databricks notebook.
+
+![The pipeline's last lines on the VM: bronze 26208, silver 26208, rejected 0, gold 91; the top 5 days with 2025-06-12 first at 17500; "ours 15, AER 15" and MATCH](img/day-01/08-vm-match.png)
+
+**It's slow on the Micro: about 10 minutes, and silent for most of them.** The first run also downloads Delta Lake's Java libraries (the long `downloading … SUCCESSFUL` list), about 90 MB. Then Spark goes quiet while it writes the four tables and counts them. If you think it's stuck, open a second SSH window and run `top`: if `java` is using the CPU, it's working. A high **st** (steal) value means Oracle is giving the free VM only a small share of a real processor.
 
 | | Databricks (managed) | Your VM (self-managed) |
 |---|---|---|
@@ -523,29 +579,79 @@ PYSPARK_SUBMIT_ARGS="--driver-memory 512m pyspark-shell" ~/spark/bin/python loca
 Using the VM now and then also stops Oracle reclaiming it as idle.
 
 ### 9. Save your notebook to GitHub (30 min)
-1. Notebook menu → **File** → **Export** → **Source file**. Your browser saves `day01_lakehouse.py` in Downloads.
-2. In the terminal, move it into your repository and send it to GitHub:
+1. Notebook menu → **File** → **Export** → **Source file**. Your browser saves a `.py` file in Downloads, named after your notebook. Not **HTML**: that one holds your outputs, not just your code.
+2. In the terminal, run these one at a time.
 
 ```bash
 # Go to your repository folder from step 0e
-cd ~/Documents/energy-insight-lakehouse
+cd ~/Documents/energy-insight-lakehouse-work
+```
 
-# Move the exported notebook into the notebooks folder
-mv ~/Downloads/day01_lakehouse.py notebooks/
+**Check it worked:** run
 
+```bash
+pwd
+```
+
+You should see a path ending in `energy-insight-lakehouse-work`.
+
+```bash
+# Find the exported notebook in Downloads
+ls -t ~/Downloads/*.py | head -3
+```
+
+**Check it worked:** the top line is your notebook, e.g. `day01_lakehouse.py`. If it has another name, use that name in the next command.
+
+```bash
+# Move it into notebooks/, with the course's name for it
+mv ~/Downloads/day01_lakehouse.py notebooks/day01_lakehouse.py
+```
+
+**Check it worked:** run
+
+```bash
+ls notebooks
+```
+
+You should see `day01_lakehouse.py`.
+
+```bash
+# Look for keys, tokens and workspace addresses
+grep -n -i -E "token|password|dapi" notebooks/*.py
+
+# Look for workspace addresses and email addresses
+grep -n -i -E "databricks.com|@[a-z0-9.-]+[.]com" notebooks/*.py
+```
+
+**Check it worked:** both print **nothing**. If a line appears, delete that text from the file, then run both again.
+
+```bash
 # See what changed: the new file shows as ??
 git status -s
+```
 
-# Check it holds no keys, tokens or workspace addresses: this should print nothing
-grep -n -i -E "token|password|dapi|cloud.databricks.com" notebooks/day01_lakehouse.py
+**Check it worked:** one line, `?? notebooks/day01_lakehouse.py`.
 
-# Stage it, save it as a commit, and send it to GitHub
+```bash
+# Stage the file
 git add notebooks/day01_lakehouse.py
-git commit -m "Day 1: Bronze, Silver and Gold for Victoria, April to June 2025"
+
+# Save it as a commit, with a message saying what you built
+git commit -m "Day 1: Bronze, Silver and Gold for Victoria"
+
+# Send it to GitHub
 git push
 ```
 
-3. On GitHub, open the repository → click the **commits** link (the clock icon) → open your Day 1 commit → copy the address from the browser. That's your **proof link**.
+**Check it worked:** run
+
+```bash
+git status
+```
+
+You should see **Your branch is up to date with 'origin/main'**.
+
+3. On GitHub, open your repository → click the **commits** link (the clock icon) → open your Day 1 commit → copy the address from the browser. That's your **proof link**. It looks like `https://github.com/YOUR-USERNAME/energy-insight-lakehouse-work/commit/` followed by a long code.
 
 **Check it worked:** the proof link opens in a private browser window, where you're not signed in.
 
@@ -559,6 +665,8 @@ Proof: <commit link>
 Built: <1-2 lines>
 Learned: <3-5 sentences in your own words>
 ```
+
+To get the commit link: open your repository on GitHub, click **Commits** (above the file list), click the newest commit, and copy the address from the address bar.
 
 Closing the Issue updates your portfolio page automatically.
 
