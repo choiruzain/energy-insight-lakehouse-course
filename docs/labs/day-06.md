@@ -4,18 +4,18 @@
 
 Energy Insight Lakehouse, 14-day build. About 4 hours.
 
-**Where this fits in the case** — So far you built the pipeline and the Job by clicking in Databricks. If someone changed a setting by mistake, nothing would show what it was before. Today the pipeline and the Job become code in your repository, and GitHub deploys that code for you every time you merge.
+**Where this fits in the case** — So far you built the pipeline and the Job by clicking in Databricks. If someone changed a setting by mistake, nothing would show what it was before. Today the pipeline and the Job become code in your repository, and GitHub tests and deploys that code for you every time you push to `main`.
 
 All steps were checked in Databricks Free Edition and GitHub on 22 December 2026.
 
 ## Goal
-Describe `nem_quality` and `nem_daily` as code, deploy them with the Databricks CLI, then let GitHub Actions test and deploy on every merge to `main`. By the end of the day you have a **green GitHub Actions run**.
+Describe `nem_quality` and `nem_daily` as code, deploy them with the Databricks CLI, then let GitHub Actions test and deploy on every push to `main`. By the end of the day you have a **green GitHub Actions run**.
 
 ## Skills this proves
 - **Databricks Asset Bundles** — the pipeline and the Job written as files.
 - **CI/CD** — tests run on every change, and only tested code is deployed.
 - **GitHub Actions** — a workflow with two jobs: test, then deploy.
-- **DataOps** — secrets kept out of the code, and every change goes through a pull request.
+- **DataOps** — secrets kept out of the code, and every change tested before it's deployed.
 
 ## Builds on what you know
 If you've used configuration as code (CloudFormation, Terraform) and Git: an Asset Bundle is the Databricks version. You describe what should exist in YAML files, and `databricks bundle deploy` makes Databricks match them.
@@ -23,10 +23,9 @@ If you've used configuration as code (CloudFormation, Terraform) and Git: an Ass
 ## Before you start
 - Day 5 finished, and `nem_quality` and `nem_daily` both run.
 - Your work repository has `notebooks/nem_quality.py` (Day 3) and `notebooks/day04_check.py` (Day 4).
-- Create today's Issue, inside your work repository folder: `gh issue create --title "Day 6: Asset Bundle and CI/CD" --body "What I build today"`.
 - Cost today: **$0**.
 
-**Today in one picture.** Your laptop → `git push` → pull request → **test** job → merge → **deploy** job → Databricks. You do the first deploy by hand from your laptop (steps 1–3). Then GitHub learns to do it (steps 4–6).
+**Today in one picture.** Your laptop → `git push` to `main` → **test** job → **deploy** job → Databricks. You do the first deploy by hand from your laptop (steps 1–3). Then GitHub learns to do it (steps 4–6).
 
 ## Steps
 
@@ -378,13 +377,13 @@ Your repository already has `.github/workflows/tests.yml`, which runs the tests 
 | Line | Why |
 |---|---|
 | `needs: test` | No deploy unless the tests pass. Broken code never reaches Databricks. |
-| `if: ... refs/heads/main` | Deploy only from `main`. A pull request runs the tests but not the deploy, so unreviewed code never reaches Databricks. A direct push to `main` would also deploy, which is one more reason to always use a pull request. |
+| `if: ... refs/heads/main` | Deploy only from `main`. Work on any other branch, or a pull request in a team, runs the tests but not the deploy, so only code on `main` reaches Databricks. |
 | `setup-cli@v1.32.0` | The same CLI version you tested with. A new release can't change the deploy without you noticing. |
 | `secrets.DATABRICKS_...` | The token and address come from step 4. They never appear in the file or the log. |
 
-### 6. Commit, merge and watch the green run (45 min)
+### 6. Push and watch the green run (45 min)
 
-**6a. Open a pull request.** Put your notes and redacted screenshots in `notes/day-06/` first.
+**6a. Push to `main`.** A push to `main` starts the workflow: **test** first, then **deploy**.
 
 ```bash
 # Open your work repository
@@ -392,23 +391,8 @@ cd ~/Documents/energy-insight-lakehouse-work
 ```
 
 ```bash
-# Start from an up-to-date main (your new files come with you)
-git switch main
-```
-
-```bash
-# Bring down the latest work
-git pull --ff-only
-```
-
-```bash
-# One branch for today
-git switch -c day-06
-```
-
-```bash
 # Stage today's files only
-git add databricks.yml resources .gitignore .github/workflows/tests.yml notes/day-06
+git add databricks.yml resources .gitignore .github/workflows/tests.yml
 ```
 
 ```bash
@@ -422,30 +406,11 @@ git commit -m "Day 6: Asset Bundle and CI/CD deploy"
 ```
 
 ```bash
-# Publish the branch
-git push -u origin day-06
+# Send it to GitHub: this starts the run
+git push
 ```
 
-```bash
-# Open one pull request
-gh pr create --base main --fill
-```
-
-```bash
-# Wait for the checks
-gh pr checks --watch
-```
-
-You should see **test** pass and **deploy** skipped. Skipped is right: this is a pull request, not `main`.
-
-**6b. Merge.** Merging puts the change on `main`, and that starts the deploy.
-
-```bash
-# Merge the pull request
-gh pr merge --merge --delete-branch
-```
-
-**6c. Watch the deploy.**
+**6b. Watch the deploy.**
 
 Wait about 15 seconds for GitHub to start the run, then:
 
@@ -454,43 +419,25 @@ Wait about 15 seconds for GitHub to start the run, then:
 gh run watch
 ```
 
-It lists the runs in progress. Choose the one called **Merge pull request #...** from **main**, and press **Enter**.
+It lists the runs in progress. Choose the one named after your commit, **Day 6: Asset Bundle and CI/CD deploy**, from **main**, and press **Enter**.
 
 Then open it in the browser: your work repository → **Actions** → the newest run.
 
 ![The run on main: 1 test, then deploy, both green, 2 Status Success](img/day-06/06-green-run.jpg)
 
+Our run's title says **Merge pull request**, because we merged a pull request; yours shows your commit message.
+
 1. **test** ran first, then **deploy**: the line between them is `needs: test`.
-2. **Success.** That's today's proof.
+2. **Success.** GitHub tested and deployed your change on its own.
 
 You may also see yellow **Node.js 20 is deprecated** warnings under **Annotations**. They come from GitHub's own standard actions, not from your code, and don't affect the run.
 
 **Check it worked:** click **deploy** → **Run databricks bundle deploy**. It shows `0 created, 2 changed`. GitHub updated your pipeline and Job; it didn't make copies.
 
-### 7. Fill proof link, built and learned (15 min)
-
-First find the two values you need:
-
-```bash
-# List your Issues and note today's number (the first column)
-gh issue list --state all
-```
-
-```bash
-# Print the link to the green run on main
-gh run list --branch main --limit 1 --json url -q '.[0].url'
-```
-
-```bash
-# Close today's Issue with the evidence
-gh issue close NUMBER --comment 'Proof: <run link>
-Built: <your results>
-Learned: <three to five sentences>'
-```
-
-Put your real number in place of `NUMBER` and your link in place of the text in `< >`. If you leave the word `NUMBER`, GitHub answers `invalid issue format: "NUMBER"` and nothing is closed.
-
-**Check it worked:** the Issue shows **Closed**, and the run link opens when you're signed out.
+### 7. Finish the day (15 min)
+1. Check you have: the bundle deployed by hand (`0 created, 2 changed` after the bind), and a green run on `main` with **test** then **deploy**.
+2. Check no token or workspace address is in any committed file: `git grep -n -i "dapi"` prints nothing.
+3. Write 3 to 5 sentences under **What I learned** below.
 
 ### On your own server (optional, 30 min)
 
@@ -506,6 +453,6 @@ Uses the Day 0 Oracle VM. Pull the repository on the VM and run pytest there: th
 *(Write this yourself: 3–5 sentences about what an Asset Bundle is, why you bound instead of creating, and why the deploy runs only on `main`.)*
 
 ## Check your understanding
-**Why does the deploy job run only after a merge to `main`, and not on every pull request?**
+**Why does the deploy job wait for the test job, and run only for `main`?**
 
-A pull request is a proposal that nobody has reviewed yet. If it deployed, unreviewed code would change the live pipeline before anyone had looked at it. Deploying only from `main`, and only after the tests pass, means the normal way to change Databricks is a reviewed, tested merge. (GitHub also doesn't give your secrets to pull requests from other people's copies of your repository, so a stranger can't use your token.)
+If the deploy didn't wait, broken code could change the live pipeline before the tests had a chance to fail. `needs: test` stops the deploy when a test fails. Deploying only from `main` means experiments on other branches never touch Databricks; in a team, `main` is where reviewed work lands. (GitHub also doesn't give your secrets to copies of your repository made by other people, so a stranger can't use your token.)

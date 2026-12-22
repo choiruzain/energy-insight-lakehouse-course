@@ -16,7 +16,7 @@ def main() -> None:
     lab.add_argument("day", type=int)
     site = sub.add_parser("site")
     site.add_argument("--progress", default=str(ROOT / "sprint" / "progress.json"))
-    site.add_argument("--site", default=str(ROOT.parent / "personal-site" / "public"))
+    site.add_argument("--site", default=str(ROOT / "site"))
     args = ap.parse_args()
     if args.cmd == "curriculum":
         out = ROOT / "docs" / "labs" / "curriculum.md"

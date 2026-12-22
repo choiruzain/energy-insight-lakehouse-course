@@ -12,18 +12,18 @@ On 12 June 2025 the price reached $17,500 per MWh. Demand peaked higher the next
 
 ![What is built after Day 6: AEMO files flow through Bronze, the nem_quality pipeline, Silver and Gold to a dashboard. A Job runs it; GitHub Actions deploys it. Planned parts are dashed](docs/images/architecture-built.png)
 
-| Day | Built | Proof |
+| Day | Built | Code |
 |---|---|---|
-| 1 | Bronze, Silver and Gold tables for Victoria, April to June 2025 | [notes](notes/day-01/notes.md) |
-| 2 | Auto Loader: a full year for 5 regions, loading only new files | [notes](notes/day-02/notes.md) |
-| 3 | Lakeflow pipeline `nem_quality` with 6 quality rules; 525,600 rows checked, 0 rejected; `price_spikes`, updated by a MERGE that is safe to re-run | [notes](notes/day-03/notes.md) |
-| 4 | Monthly Gold table, a 3-chart dashboard, liquid clustering (200 files to 1), and the `nem_daily` Job with a missing-day check and failure email | [notes](notes/day-04/notes.md) |
-| 5 | Comments and tags on every Silver and Gold table; a reader group that can read Gold only; lineage from raw file to dashboard | [notes](notes/day-05/notes.md) |
-| 6 | The pipeline and Job as an Asset Bundle, deployed by GitHub Actions after the tests pass | [notes](notes/day-06/notes.md) |
+| 1 | Bronze, Silver and Gold tables for Victoria, April to June 2025 | [`day01_lakehouse.py`](notebooks/day01_lakehouse.py) |
+| 2 | Auto Loader: a full year for 5 regions, loading only new files | [`day02_autoloader.py`](notebooks/day02_autoloader.py) |
+| 3 | Lakeflow pipeline `nem_quality` with 6 quality rules; 525,600 rows checked, 0 rejected; `price_spikes`, updated by a MERGE that is safe to re-run | [`nem_quality.py`](notebooks/nem_quality.py) |
+| 4 | Monthly Gold table, a 3-chart dashboard, liquid clustering (200 files to 1), and the `nem_daily` Job with a missing-day check and failure email | [`day04_gold.py`](notebooks/day04_gold.py) |
+| 5 | Comments and tags on every Silver and Gold table; a reader group that can read Gold only; lineage from raw file to dashboard | [`day05_governance.py`](notebooks/day05_governance.py) |
+| 6 | The pipeline and Job as an Asset Bundle, deployed by GitHub Actions after the tests pass | [`databricks.yml`](databricks.yml) |
 
-![Monthly average price and half-hours above $5,000, by region](notes/day-04/dashboard.png)
+![Monthly average price and half-hours above $5,000, by region](docs/images/dashboard.png)
 
-![Lineage: raw files to Bronze, Silver, Gold and the dashboard](notes/day-05/lineage.png)
+![Lineage: raw files to Bronze, Silver, Gold and the dashboard](docs/images/lineage.png)
 
 ## How it is checked
 - Every raw row ends up either in the clean table or in a rejected table with a reason. None may disappear.
@@ -44,7 +44,7 @@ databricks bundle deploy      # creates the pipeline and the Job
 databricks bundle run nem_daily
 ```
 
-The commands use your default CLI sign-in; add `--profile <name>` to use another. After that, every merge to `main` deploys automatically. GitHub needs two secrets: `DATABRICKS_HOST` and `DATABRICKS_TOKEN`.
+The commands use your default CLI sign-in; add `--profile <name>` to use another. After that, every push to `main` deploys automatically. GitHub needs two secrets: `DATABRICKS_HOST` and `DATABRICKS_TOKEN`.
 
 ## Run it on your laptop
 You need Python 3.12 and Java 17 or newer (on a Mac: `brew install python@3.12 openjdk@21`).
@@ -62,7 +62,7 @@ make chart   # draw the chart above
 |---|---|
 | `notebooks/` | Databricks notebooks and the pipeline code, named by day |
 | `resources/`, `databricks.yml` | The pipeline and the Job as an Asset Bundle |
-| `notes/` | What I built each day, with screenshots |
+| `docs/images/` | The diagram and screenshots on this page |
 | `src/energy_insight/` | Cleaning rules, written to run both locally and in Databricks |
 | `local/` | Runs the rules on this computer |
 | `scripts/` | Downloads the data |

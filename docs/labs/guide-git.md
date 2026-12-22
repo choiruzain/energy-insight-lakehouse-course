@@ -5,21 +5,18 @@ Energy Insight Lakehouse, 14-day build. About 1 hour the first time (with instal
 *Claude (through Claude Code) helped build the structure of this document. Testing, structure adjustments and screenshots were done by the author, Choiru Za'in.*
 
 ## Goal
-Save the work in your project folder as a **commit**, send it to your repository on **GitHub**, and bring it into the `main` branch with a **pull request**. You type every command yourself and check the result before the next one.
+Save the work in your project folder as a **commit** and send it to your repository on **GitHub**. You type every command yourself and check the result before the next one.
 
 ## Skills this proves
 - **Git basics:** status, staging, commits, history.
-- **Branches:** working on a branch, then merging it into `main`.
-- **GitHub:** remotes, pushing, pull requests.
+- **GitHub:** remotes and pushing.
 - **Safe publishing:** checking for keys and personal details before anything leaves your computer.
 
 ## Builds on what you know
 | If you've… | Today |
 |---|---|
 | Saved a file with **Save As** and a new name (`report-v2.docx`) | A **commit** is a saved version of the whole project, with a note saying what changed |
-| Kept a draft copy before changing a document | A **branch** is a separate line of versions in the **same folder**: you work on it without touching `main` |
 | Uploaded a file to Google Drive or OneDrive | **Push** sends your commits to GitHub; **pull** brings GitHub's commits down to your computer |
-| Asked a colleague to review a document before it's final | A **pull request** asks to merge a branch into `main`, and shows every change for review |
 
 ## Before you start
 - **Git** on your computer: step 0 shows how to check, install and set it up.
@@ -118,30 +115,15 @@ cd ~/Documents/energy-insight-lakehouse-work
 
 # Print the folder you are in, to be sure
 pwd
-
-# List the branches: the one with * is the one you are on
-git branch
 ```
 
 **Check it worked:** run
 
 ```bash
-pwd
-git branch
+git status -sb
 ```
 
-You should see your project folder, then something like:
-
-```text
-  main
-* sprint-kit
-```
-
-A branch is **not a separate folder**. Both `main` and `sprint-kit` live in this one folder; the files you see belong to the branch marked `*`. To move to another branch you would type `git switch main`, and the files in the folder change to that branch's version.
-
-![git branch shows main and * sprint-kit; pwd prints the project folder; the prompt shows git:(sprint-kit) ✗](img/guide-git/g-01-branch.png)
-
-Some terminals (for example zsh with the oh-my-zsh theme) also show the branch in the prompt: `git:(sprint-kit)`. A **✗** after it means the folder has **uncommitted changes**; it disappears once everything is committed.
+You should see your project folder from `pwd`, then `## main...origin/main`. `main` is the one line of versions you work on; `origin/main` is GitHub's copy of it.
 
 ### 2. See what changed since your last commit (5 min)
 
@@ -223,7 +205,7 @@ git remote -v
 # Ask GitHub what's new, without changing your files
 git fetch origin
 
-# Compare your branch with GitHub: "ahead 3" means 3 commits only you have
+# Compare with GitHub: "ahead 3" means 3 commits only you have
 git status -sb
 ```
 
@@ -235,75 +217,29 @@ git remote -v
 
 You should see **your** repository's address. Before you push, check on GitHub whether the repository is **Private** or **Public** (the label next to its name): a push to a public repository is visible to everyone at once.
 
-### 7. Push your branch to GitHub (5 min)
+### 7. Push to GitHub (5 min)
 
 ```bash
-# Send the branch to GitHub; -u links your branch to GitHub's copy, so next time "git push" is enough
-git push -u origin sprint-kit
+# Send your new commits to GitHub
+git push
 ```
 
 The first time, Git may ask you to sign in to GitHub in the browser. Do that yourself.
 
-**Check it worked:** the last lines say `* [new branch] sprint-kit -> sprint-kit`. Then run
+**Check it worked:** run
 
 ```bash
 git status -sb
 ```
 
-You should see `## sprint-kit...origin/sprint-kit`, with no "ahead".
-
-### 8. Open a pull request on GitHub (10 min)
-A pull request (PR) asks to merge your branch into `main`. Do it in the browser, so you can see every change:
-
-1. Open your repository on GitHub. A yellow bar says **sprint-kit had recent pushes** → click **Compare & pull request**. (No bar? **Pull requests** tab → **New pull request** → base: `main`, compare: `sprint-kit`.)
-2. **Title:** one line saying what the branch adds. **Description:** a short list of the changes, and what you checked (tests, secrets search).
-3. **Create pull request**.
-4. Open the **Files changed** tab and read through it. This is your last look before the work joins `main`.
-5. When you're happy: **Merge pull request** → **Confirm merge**.
-
-> Screenshot: `g-03-pull-request.png`. The pull request page with its title and the green Merge button.
-
-**Check it worked:** the pull request shows a purple **Merged** label.
-
-### 9. Bring the merged main back to your computer (5 min)
-The merge happened on GitHub, so your computer's `main` is now behind:
-
-```bash
-# Switch to the main branch (the files in the folder change to main's version)
-git switch main
-
-# Download and apply the new commits from GitHub
-git pull
-
-# Check the merge is there
-git log --oneline -3
-```
-
-**Check it worked:** run
-
-```bash
-git log --oneline -3
-```
-
-You should see the merge at the top (for example `Merge pull request #1 from …/sprint-kit`).
-
-![git switch main: Switched to branch 'main'; Your branch is ahead of 'origin/main' by 2 commits](img/guide-git/g-04-switch-main.png)
-
-**If `git switch main` says "Your branch is ahead of 'origin/main' by 2 commits (use "git push"…)":** your computer's `main` has commits that GitHub's `main` doesn't yet. If those commits are also on the branch in your pull request, **don't push**: merge the pull request first (step 8), then `git pull`, and `main` is level with GitHub. Git's hints are suggestions, not instructions; check what they would do first. This message also uses Git's *last known* view of GitHub; `git fetch` refreshes it.
-
-To keep working on the branch afterwards, `git switch sprint-kit`. Or start a new branch for the next piece of work: `git switch -c day-01`.
+You should see `## main...origin/main`, with no "ahead". Open your repository on GitHub: the newest commit message shows above the file list.
 
 ## Clean up and cost
-- Nothing to clean up. A branch that has been merged can be deleted on GitHub (the PR page offers a **Delete branch** button) and on your computer with the command below. Deleting a merged branch loses nothing: its commits are in `main`.
-
-```bash
-# Delete the merged branch on your computer
-git branch -d sprint-kit
-```
+- Nothing to clean up.
 - Cost: **$0**.
 
 ## What I learned
-*(Write this yourself: 3–5 sentences. Prompts: What is the difference between staging and committing? Why is a branch not a folder? Why do you check for secrets before pushing, not after?)*
+*(Write this yourself: 3–5 sentences. Prompts: What is the difference between staging and committing? Why do you check for secrets before pushing, not after?)*
 
 ## Check your understanding
 **"You pushed a password to GitHub by mistake. What do you do?"**
@@ -311,4 +247,3 @@ A good answer, from today's work: treat the password as stolen and **change it f
 
 ## Sources
 - Git documentation, `git status`, `git add`, `git commit`, `git push`: `https://git-scm.com/docs`
-- GitHub Docs, creating a pull request: `https://docs.github.com/en/pull-requests`

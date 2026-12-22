@@ -23,7 +23,6 @@ If you've run code on a schedule with serverless functions (AWS Lambda, Azure Fu
 
 ## Before you start
 - Day 3 finished: `nem_quality` ran on the real data, and `price_spikes` has 154 rows.
-- Create today's Issue, inside your work repository folder: `gh issue create --title "Day 4: Gold model, dashboard and scheduled job" --body "What I build today"`.
 - Cost today: **$0** on Free Edition. Keep the schedule **Paused**.
 
 ## Steps
@@ -311,9 +310,7 @@ assert short.count() == 0, "Some days are incomplete"
 
 Because the schedule is paused, nothing runs again until you click **Run now** or unpause it.
 
-### 6. Fill proof link, built and learned (1 hour)
-
-Use one branch and one pull request for the code and the notes. You type every Git command.
+### 6. Save today's notebooks to GitHub (30 min)
 
 **6a.** Export both notebooks (**File → Export → Source file**). Copy them into your work repository:
 
@@ -322,26 +319,11 @@ Use one branch and one pull request for the code and the notes. You type every G
 cd ~/Documents/energy-insight-lakehouse-work
 ```
 
-```bash
-# Start from an up-to-date main
-git switch main
-```
-
-```bash
-# Bring down the latest work
-git pull --ff-only
-```
-
-```bash
-# One branch for today
-git switch -c day-04
-```
-
-Put `day04_gold.py` and `day04_check.py` in `notebooks/`, and your notes and redacted screenshots in `notes/day-04/`.
+Put `day04_gold.py` and `day04_check.py` in `notebooks/`. Check both for private details: email addresses, workspace links, IDs and keys.
 
 ```bash
 # Stage today's files only
-git add notebooks/day04_gold.py notebooks/day04_check.py notes/day-04
+git add notebooks/day04_gold.py notebooks/day04_check.py
 ```
 
 ```bash
@@ -352,56 +334,21 @@ git status --short
 You should see only today's files, each starting with `A`.
 
 ```bash
-# Save and publish
+# Save them
 git commit -m "Day 4: Gold model, dashboard and scheduled job"
 ```
 
 ```bash
-# Publish the branch
-git push -u origin day-04
+# Send them to GitHub
+git push
 ```
 
-```bash
-# Open one pull request
-gh pr create --base main --fill
-```
+**Check it worked:** `git status -sb` shows `main...origin/main` with nothing ahead or behind.
 
-```bash
-# Wait for the tests
-gh pr checks --watch
-```
-
-```bash
-# Merge the pull request (Merge is for pull requests)
-gh pr merge --merge
-```
-
-**6b.** Close the Issue with your proof (Close is for Issues).
-
-First, find the two values you need. Run these from your work repository, still on today's branch:
-
-```bash
-# List your Issues and note today's number (the first column)
-gh issue list --state all
-```
-
-```bash
-# Print the proof link
-echo "https://github.com/$(gh repo view --json nameWithOwner -q .nameWithOwner)/commit/$(gh pr view --json mergeCommit -q .mergeCommit.oid)"
-```
-
-If `gh issue list` shows no Issue for today, create it first with `gh issue create`.
-
-```bash
-# Close today's Issue with the evidence
-gh issue close NUMBER --comment 'Proof: <commit link>
-Built: <your results>
-Learned: <three to five sentences>'
-```
-
-Put your real number in place of `NUMBER` and your link in place of the text in `< >`. If you leave the word `NUMBER`, GitHub answers `invalid issue format: "NUMBER"` and nothing is closed.
-
-**Check it worked:** the pull request shows **Merged**, the Issue shows **Closed**, and the proof link opens when you're signed out.
+### 7. Finish the day (15 min)
+1. Check you have: `gold_monthly_nem` with **60** rows, the small-file copy cut from **200** files to **1**, a dashboard with three charts, and a `nem_daily` run that succeeded with its schedule **Paused**.
+2. Check each screenshot you kept shows **no** email, workspace address, account ID or token.
+3. Write 3 to 5 sentences under **What I learned** below.
 
 ## Clean up and cost
 - Leave the `nem_daily` schedule **Paused**. Free Edition costs $0, but a running schedule uses your daily allowance.

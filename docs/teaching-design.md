@@ -16,7 +16,7 @@ Every day answers part of the same question: **why did electricity in Victoria r
 | **Check it worked** after each step | A command or screenshot, and exactly what they should see | Learners catch mistakes at once, not hours later |
 | Screenshots | Numbered red boxes match the numbered instructions | Learners can follow even when the interface is new to them |
 | **Check your understanding** | One question with a model answer | A short check that the idea, not only the clicks, landed |
-| **Fill proof link, built and learned** | A GitHub Issue closed with a link, results and reflection | Evidence of learning, and a habit of reflection |
+| **Finish the day** and **What I learned** | The numbers learners should have, then 3 to 5 sentences in their own words | A last self-check, and a habit of reflection |
 
 ## Skills by day
 
@@ -42,7 +42,7 @@ Days 8 to 14 are outlines until each is built and tested.
 - **Privacy by habit.** Learners are shown how to hide their email, workspace address and keys before anything goes public.
 
 ## Working like a professional
-Each day ends with a branch, a pull request, tests that run on every push, and a GitHub Issue closed with proof. By Day 6, merging to `main` deploys the pipeline automatically. Learners finish with a public repository that shows what they built and how they checked it.
+Each day ends with the code saved to the learner's own copy of the repository, where tests run on every push. By Day 6, a push to `main` tests and deploys the pipeline automatically. Learners can follow the sheets as a walkthrough, or build from the starter files and use the sheets when stuck.
 
 ## How the sheets are made and checked
 1. Each day is built for real in Databricks Free Edition, and the screenshots come from those runs.

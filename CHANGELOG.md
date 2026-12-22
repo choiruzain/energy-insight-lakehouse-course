@@ -2,6 +2,16 @@
 
 What changed in the course, and why. Many fixes come from reading the sheets as a learner would and following every step on a fresh setup.
 
+## 23 December 2026
+
+**Changed**
+- One repository for everything: the sheets are the walkthrough and the solution. A new `starter/` folder has each day's notebook with the answers taken out, for learners who want to write the code themselves.
+- The sheets no longer ask learners to open Issues, branches or pull requests. Each day saves its code with `git add`, `git commit` and `git push` to `main`, and ends with a **Finish the day** check and a short reflection. Day 6 still deploys with GitHub Actions on every push to `main`.
+- The Git guide covers commit and push only.
+
+**Added**
+- The analysis *Why did Victoria's price hit $17,500?*, with its queries and charts, in `analysis/`.
+
 ## 22 December 2026
 
 **Added**
@@ -10,6 +20,7 @@ What changed in the course, and why. Many fixes come from reading the sheets as 
 - Day 5: Governance in Unity Catalog. Comments, tags, a reader group with Gold-only access, and lineage.
 - Days 0–4 finished, with screenshots, and solution files from Day 2 on.
 - A "Start the course here" section on the front page, a question template, licences and this changelog.
+- Day 2 now names the streaming skill: a box explains that Auto Loader is Spark Structured Streaming, compares the `availableNow` and time-based triggers, and says why this course runs the stream on a schedule.
 - The curriculum and the Day 10 and Day 14 outlines now list course tasks only, and the plan files (`sprint/`, the curriculum generator) were brought up to date: the author's own publicity tasks were removed, and Day 14 now publishes a project page with GitHub Pages.
 
 **Fixed after learner walk-through**
