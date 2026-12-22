@@ -8,6 +8,7 @@ What changed in the course, and why. Many fixes come from reading the sheets as 
 - One repository for everything: the sheets are the walkthrough and the solution. A new `starter/` folder has each day's notebook with the answers taken out, for learners who want to write the code themselves.
 - The sheets no longer ask learners to open Issues, branches or pull requests. Each day saves its code with `git add`, `git commit` and `git push` to `main`, and ends with a **Finish the day** check and a short reflection. Day 6 still deploys with GitHub Actions on every push to `main`.
 - The Git guide covers commit and push only.
+- The repository now holds only what learners use. The author's own planning tools (the progress tracker and the sheet and site builders) live elsewhere; the curriculum and PDFs are still here, ready to read.
 
 **Added**
 - The analysis *Why did Victoria's price hit $17,500?*, with its queries and charts, in `analysis/`.

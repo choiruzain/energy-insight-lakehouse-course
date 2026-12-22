@@ -1,6 +1,6 @@
-# 14-day AI Data Engineer sprint: curriculum
+# Energy Insight Lakehouse: 14-day curriculum
 
-Generated from `sprint/days.json` by `python -m sprint_kit curriculum`. Do not edit by hand.
+The plan for all 14 days. Days 0 to 7 have full lab sheets; later days are outlines until they are built and tested.
 
 ## What you'll be able to do
 

@@ -18,15 +18,3 @@ run:
 	$(PY) local/run_pipeline.py
 chart:
 	$(PY) local/spike_chart.py
-
-# 14-day sprint tools (see sprint/ and docs/labs/)
-SK := env -u SPARK_HOME PYTHONPATH=src .venv/bin/python -m sprint_kit
-.PHONY: curriculum
-curriculum:
-	$(SK) curriculum
-.PHONY: lab
-lab:  ## make lab DAY=1
-	$(SK) lab $(DAY)
-.PHONY: site
-site:  ## rebuild a project progress page from sprint/progress.json
-	$(SK) site
