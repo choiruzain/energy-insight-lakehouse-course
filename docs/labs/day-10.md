@@ -155,12 +155,27 @@ git push
 2. Write 3 to 5 sentences under **What I learned** below.
 
 ## Clean up and cost
-Day 10 is the last day that uses Azure OpenAI and AI Search. **Delete them today**, so nothing keeps running:
+**Keep or delete?** Left unused, your Azure resources cost almost nothing:
+
+| Resource | Cost when not in use |
+|---|---|
+| Azure OpenAI (`gpt-4.1-mini`, embeddings) | **$0**. You pay per token, only when a notebook calls it. A full run of `day10_eval` costs a few cents at most. |
+| AI Search, Free tier | **$0**, always |
+| The resource group `rg-lakehouse` | **$0** |
+
+So **keep it while you still want to test**, for example to re-run the demo for a presentation. Rebuilding it later means new keys, a new index and new checks. The last cell of `day10_assistant` repeats this table, so you have it in Databricks too.
+
+Three things to watch:
+1. **Keys.** They live only in Databricks secret scopes, never in Git. A leaked key is the one way someone else could spend your credit. Your Day 8 budget alert would warn you.
+2. **Cost Management.** Azure shows charges about a day late. Check it the day after you run the notebooks.
+3. **The Free search service.** Azure may remove one that sits unused for a long time. If yours is gone, create it again (Day 9, step 1) and run `day09_index` again.
+
+**Delete it before your free credit ends**, about 30 days after you signed up for Azure. Delete it sooner if you've finished:
 1. In the Azure portal, open **Resource groups** → `rg-lakehouse`. Check the list: it should hold only your Azure OpenAI resource and your search service. Move anything else you want to keep before you delete.
 2. Click **Delete resource group**, type `rg-lakehouse` to confirm, then click **Delete**.
 3. After a few minutes, refresh **Resource groups**: `rg-lakehouse` is gone. This removes Azure OpenAI, both deployments and the search service together.
 
-Keep the Databricks tables (`doc_chunks`, `doc_vectors`, `search_compare` and `assistant_eval`) and the MLflow run. They cost nothing and are the record of what you built. Days 11 and 12 build a new Azure setup with Terraform.
+Keep the Databricks tables (`doc_chunks`, `doc_vectors`, `search_compare` and `assistant_eval`) and the MLflow runs. They cost nothing and are the record of what you built. Days 11 and 12 build a separate Azure setup with Terraform.
 
 ## What I learned
 *(Write this yourself: 3–5 sentences. Which fix made the biggest difference, and one answer the scores marked correct that you found wrong when you read it.)*
