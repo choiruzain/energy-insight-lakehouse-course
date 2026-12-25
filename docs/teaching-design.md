@@ -32,7 +32,7 @@ Every day answers part of the same question: **why did electricity in Victoria r
 | 7 | Buffer and public polish | Technical communication |
 | 8–14 | Documents and search, an assistant with citations, Terraform on Azure, machine learning, publishing | Embeddings, RAG, agentic AI, infrastructure as code, MLflow |
 
-Days 8 to 14 are outlines until each is built and tested.
+All 14 days, and the optional Day 0, have full lab sheets.
 
 ## Inclusion
 - **$0.** Everything runs on free tiers: Databricks Free Edition, GitHub, and an optional free Linux server.

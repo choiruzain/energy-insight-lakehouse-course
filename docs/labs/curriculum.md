@@ -1,6 +1,6 @@
 # Energy Insight Lakehouse: 14-day curriculum
 
-The plan for all 14 days. Days 0 to 7 have full lab sheets; later days are outlines until they are built and tested.
+The plan for all 14 days. Every day, and the optional Day 0, has a full lab sheet.
 
 ## What you'll be able to do
 

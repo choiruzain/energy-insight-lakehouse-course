@@ -25,7 +25,7 @@ Each finished day has a lab sheet with every step, screenshots, and a check that
 4. Want to write the code yourself? The [starter](starter) folder has the notebooks for Days 1 to 5 with the answers taken out, and the sheet is there when you get stuck.
 5. New to Git? The [Git guide](docs/labs/guide-git.md) shows how to save your work with commit and push.
 
-**Status:** Days 0 to 7 are complete. Days 8 to 14 are outlines, and the full sheets are added as each day is built. The [curriculum](docs/labs/curriculum.md) lists all 14 days.
+**Status:** All 14 days, and the optional Day 0, have full lab sheets. Days 8 to 14 ([8](docs/labs/day-08.md), [9](docs/labs/day-09.md), [10](docs/labs/day-10.md), [11](docs/labs/day-11.md), [12](docs/labs/day-12.md), [13](docs/labs/day-13.md), [14](docs/labs/day-14.md)) add the AI assistant, Terraform, a forecast and a project page. The [curriculum](docs/labs/curriculum.md) lists all 14 days.
 
 ## The project
 
