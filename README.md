@@ -14,7 +14,7 @@ By the end of Day 7 you have:
 - The pipeline written as code and deployed by GitHub Actions after the tests pass.
 - Your own copy of this repository with the code for every day. GitHub Actions tests it on every push, and from Day 6 deploys it on every push to `main`.
 
-**Time:** about 3 to 8 hours a day, plus 2 to 3 hours for the optional Day 0. **Cost:** $0, on free tiers. **You need:** a computer (Mac or Windows) and some Python or SQL. See [how the course is designed](docs/teaching-design.md).
+**Time:** about 3 to 8 hours a day, plus 2 to 3 hours for the optional Day 0. **Cost:** $0 for Days 1 to 7, on free tiers. Days 8 to 10 use a few cents of Azure's free trial credit, and signing up needs a card. **You need:** a computer (Mac or Windows) and some Python or SQL. See [how the course is designed](docs/teaching-design.md).
 
 ## Start the course here
 Each finished day has a lab sheet with every step, screenshots, and a check that it worked.

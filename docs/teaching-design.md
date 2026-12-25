@@ -35,7 +35,7 @@ Every day answers part of the same question: **why did electricity in Victoria r
 All 14 days, and the optional Day 0, have full lab sheets.
 
 ## Inclusion
-- **$0.** Everything runs on free tiers: Databricks Free Edition, GitHub, and an optional free Linux server.
+- **Free to take.** Days 1 to 7 cost $0 on free tiers: Databricks Free Edition, GitHub, and an optional free Linux server. Days 8 to 10 use a few cents of Azure's free trial credit, and signing up needs a card.
 - **Mac and Windows.** Commands are given for both where they differ. If you find one that only works on a Mac, open a question Issue.
 - **Plain English.** Short sentences, one idea per step, every term explained the first time.
 - **No hidden steps.** Every command is in its own block with a line saying what it does, and every expected result is written out.
